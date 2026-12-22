@@ -329,9 +329,9 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px dotted #D9B27E
   .formula{display:flex;flex-wrap:wrap;gap:4px;padding:9px 10px;}
   .formula .rhs{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
   .toolbar{flex-direction:column;align-items:stretch;gap:10px;}
-  .filters{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 4px;margin:-2px -2px -2px;}
-  .filters::-webkit-scrollbar{display:none;}
-  .fbtn{flex:none;}
+  .filters{flex-wrap:wrap;gap:6px;overflow:visible;}
+  .fbtn{padding:5px 11px;font-size:12px;}
+  .fbtn em{margin-left:3px;font-size:11px;}
   .search{min-width:0;width:100%;}
   .rules{grid-template-columns:repeat(2,1fr);}
   .flow{grid-template-columns:repeat(2,1fr);}
