@@ -211,6 +211,23 @@ section{margin-top:34px;}
 .tier-tag.gold{background:var(--tier-gold-bg);color:var(--tier-gold-tx);}
 
 .recipes{display:flex;flex-direction:column;gap:8px;}
+/* 思维导图（桌面 >960 用；≤960 回落到配方行），样式仿图：粗圆角折线 + 圆形花片节点 */
+.mindmap{display:none;position:relative;margin-top:8px;overflow-x:auto;overflow-y:hidden;padding:6px 2px 4px;}
+.mindmap-in{position:relative;margin:0 auto;}
+.mm-lines{position:absolute;inset:0;overflow:visible;pointer-events:none;}
+.mm-lines path{fill:none;stroke:#8C7258;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;opacity:.78;}
+.mm-node{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.mm-circle{position:relative;width:68px;height:68px;flex:none;border-radius:50%;background:rgba(255,255,255,.7);border:1.5px solid #EADFC9;display:grid;place-items:center;}
+.mm-circle img{width:58px;height:58px;object-fit:contain;display:block;}
+.mm-circle i{width:24px;height:24px;border-radius:50%;border:1px solid rgba(59,46,33,.12);}
+.mm-node.res .mm-circle{width:78px;height:78px;background:#fff;border-width:2px;box-shadow:0 2px 0 rgba(184,115,51,.10);}
+.mm-node.res .mm-circle img{width:66px;height:66px;}
+.mm-node.tier-blue .mm-circle{border-color:#C9D9FA;}
+.mm-node.tier-purple .mm-circle{border-color:#DFC9F3;}
+.mm-node.tier-gold .mm-circle{border-color:#F0D68A;background:#FFFCF1;}
+.mm-circle .tier-tag{top:-6px;right:-10px;box-shadow:0 0 0 2px #fffdf8;}
+.mm-name{margin-top:5px;font-size:12.5px;line-height:1.2;color:var(--ink-2);white-space:nowrap;}
+.mm-node.res .mm-name{font-weight:700;color:var(--ink);}
 .formula{
   display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:9px 10px;border-radius:14px;
   background:rgba(255,253,248,.72);border:1px dashed #F0DEC0;
@@ -283,6 +300,9 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px dotted #D9B27E
 /* ===== 响应式 ===== */
 /* 桌面（>960）：一条配方铺满整行——三个等宽花片 + 中间的 + / →，右侧不留大片空白；花片放大 */
 @media (min-width:961px){
+  .series-grid{grid-template-columns:1fr;}
+  .mindmap{display:block;}
+  .has-mm > .recipes{display:none;}
   .formula{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:11px 12px;}
   .formula .rhs{display:contents;}
   .chip img.chip-fl{width:48px;height:48px;}
@@ -661,12 +681,85 @@ function recipeHTML(rc, series){
     ${chip(rc.a, '', series)}<span class="op">+</span>${chip(rc.b, '', series)}<span class="rhs"><span class="op">→</span>${chip(rc.r, 'res tier-' + tierCls, series, tierCls)}</span>
   </div>`;
 }
+/* 思维导图（与图一致：左父右子、圆角粗折线汇合；自重配对时父节点画两份） */
+function mindmapHTML(s){
+  if(!s.recipes.length) return '';
+  const byRes = {}; s.recipes.forEach(r => { byRes[r.r] = r; });
+  const depCache = {};
+  function dep(c){
+    if(depCache[c] != null) return depCache[c];
+    if(!byRes[c]) return depCache[c] = 0;
+    const r = byRes[c];
+    return depCache[c] = 1 + Math.max(dep(r.a), dep(r.b));
+  }
+  // 每棵结果树（sink）独立展开：树内按「列|花色」共享节点（自重配对画 twins 两份），树与树之间不复用，避免跨行拉出长竖线
+  const usedAsParent = new Set(); s.recipes.forEach(r => { usedAsParent.add(r.a); usedAsParent.add(r.b); });
+  const sinks = s.recipes.filter(r => !usedAsParent.has(r.r));
+  const nodes = [], edges = [];
+  let nextRow = 0;
+  sinks.forEach((sr, si) => {
+    const local = {};
+    function key(c, d, twin){ return si + '|' + d + '|' + c + (twin ? '#2' : ''); }
+    function ensure(c, d, twin){
+      const k = key(c, d, twin);
+      if(!local[k]){ const n = {c, d, twin:!!twin, isRes:!!byRes[c] && !twin, tier: byRes[c] ? byRes[c].t : null, row:null, done:false}; local[k] = n; nodes.push(n); }
+      return local[k];
+    }
+    function layout(c, d, twin){
+      const n = ensure(c, d, twin);
+      if(n.done || twin){ if(n.row === null) n.row = nextRow++; return n; }
+      n.done = true;
+      if(byRes[c]){
+        const r = byRes[c];
+        const pa = layout(r.a, d - 1, false);
+        const pb = r.a === r.b ? layout(r.b, d - 1, true) : layout(r.b, d - 1, false);
+        n.row = (pa.row + pb.row) / 2;
+        edges.push({res:n, pa, pb, d});
+      } else if(n.row === null) n.row = nextRow++;
+      return n;
+    }
+    layout(sr.r, dep(sr.r), false);
+  });
+  // 同一列内按行号排序后强制至少错开 1 行，避免平均值落到已有节点上重叠
+  const byCol = {};
+  nodes.forEach(n => { (byCol[n.d] = byCol[n.d] || []).push(n); });
+  Object.values(byCol).forEach(list => {
+    list.sort((a, b) => a.row - b.row);
+    for(let i = 1; i < list.length; i++) if(list[i].row < list[i-1].row + 1) list[i].row = list[i-1].row + 1;
+  });
+
+  const COL = 124, ROW = 120, PADX = 8, PADY = 6, NH = 104, RN = 34, RR = 39;
+  let maxD = 0, maxRow = 0;
+  nodes.forEach(n => { maxD = Math.max(maxD, n.d); maxRow = Math.max(maxRow, n.row); });
+  maxRow = Math.ceil(maxRow);
+  const W = PADX * 2 + (maxD + 1) * COL;
+  const H = PADY * 2 + maxRow * ROW + NH;
+  const cx = d => PADX + d * COL + COL / 2;
+  const top = row => PADY + row * ROW;
+  const cyc = n => top(n.row) + (n.isRes ? RR : RN);
+  const paths = [];
+  edges.forEach(e => {
+    const yR = cyc(e.res), xRes = cx(e.d) - RR, xP = cx(e.d - 1) + RN;
+    const mid = Math.round((xP + xRes) / 2);
+    [e.pa, e.pb].forEach(p => {
+      const y = cyc(p);
+      paths.push(`M${xP},${y.toFixed(1)} H${mid} V${yR.toFixed(1)} H${xRes}`);
+    });
+  });
+  const nodeHTML = nodes.map(n => {
+    const src = pic(s.name, n.c);
+    const body = src ? `<img src="${src}" alt="${fullName(s.name, n.c)}" loading="lazy">` : `<i style="background:${HEX[n.c] || '#DDD'}"></i>`;
+    const tag = n.isRes && n.tier ? `<span class="tier-tag ${n.tier}">${TIER[n.tier]}</span>` : '';
+    return `<div class="mm-node${n.isRes ? ' res tier-' + n.tier : ''}" style="left:${PADX + n.d * COL}px;top:${top(n.row)}px;width:${COL}px;height:${NH}px"><span class="mm-circle">${body}${tag}</span><span class="mm-name">${fullName(s.name, n.c)}</span></div>`;
+  }).join('');
+  return `<div class="mindmap" role="img" aria-label="${s.name}杂交配方思维导图"><div class="mindmap-in" style="width:${W}px;height:${H}px"><svg class="mm-lines" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${paths.map(p => `<path d="${p}"/>`).join('')}</svg>${nodeHTML}</div></div>`;
+}
 function cardHTML(s){
   const baseHTML = s.base.map(c => chip(c, '', s.name)).join('');
   const recHTML = s.recipes.length
     ? s.recipes.map(rc => recipeHTML(rc, s.name)).join('')
     : `<p class="s-note" style="padding:8px 2px;">该花系有 3 种杂交色：浅紫（蓝）、朝颜（蓝）、浅蓝（紫），配方组合待确认。</p>`;
-  return `<article class="series-card">
+  return `<article class="series-card${s.recipes.length ? ' has-mm' : ''}">
     <div class="s-head">
       <div class="s-icon"><img src="${s.icon}" alt="${s.name}" loading="lazy"></div>
       <div>
@@ -675,6 +768,7 @@ function cardHTML(s){
       </div>
     </div>
     <div class="base-row"><span class="base-lab">基础色</span>${baseHTML}</div>
+    ${s.recipes.length ? mindmapHTML(s) : ''}
     <div class="recipes">${recHTML}</div>
     ${s.note ? `<p class="s-note">${s.note}</p>` : ''}
   </article>`;
