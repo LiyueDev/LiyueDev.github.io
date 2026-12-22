@@ -165,7 +165,7 @@ section{margin-top:34px;}
 .count-line{font-size:12.5px;color:var(--ink-3);margin:0 0 12px;}
 .count-line b{color:var(--gold);font-family:var(--art);font-weight:400;font-size:14px;}
 
-.series-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.series-grid{display:grid;grid-template-columns:1fr;gap:14px;}
 /* 左侧花系快速查询（桌面显示，sticky 跟随） */
 .lib-layout{display:block;}
 .quick-nav{display:none;}
@@ -221,23 +221,26 @@ section{margin-top:34px;}
 .tier-tag.gold{background:var(--tier-gold-bg);color:var(--tier-gold-tx);}
 
 .recipes{display:flex;flex-direction:column;gap:8px;}
-/* 思维导图（桌面 >960 用；≤960 回落到配方行），样式仿图：粗圆角折线 + 圆形花片节点 */
-.mindmap{display:none;position:relative;margin-top:8px;overflow-x:auto;overflow-y:hidden;padding:6px 2px 4px;}
-.mindmap-in{position:relative;margin:0 auto;}
-.mm-lines{position:absolute;inset:0;overflow:visible;pointer-events:none;}
-.mm-lines path{fill:none;stroke:#8C7258;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;opacity:.78;}
-.mm-node{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;}
-.mm-circle{position:relative;width:60px;height:60px;flex:none;border-radius:50%;background:rgba(255,255,255,.7);border:1.5px solid #EADFC9;display:grid;place-items:center;}
-.mm-circle img{width:50px;height:50px;object-fit:contain;display:block;}
-.mm-circle i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(59,46,33,.12);}
-.mm-node.res .mm-circle{width:70px;height:70px;background:#fff;border-width:2px;box-shadow:0 2px 0 rgba(184,115,51,.10);}
-.mm-node.res .mm-circle img{width:60px;height:60px;}
-.mm-node.tier-blue .mm-circle{border-color:#C9D9FA;}
-.mm-node.tier-purple .mm-circle{border-color:#DFC9F3;}
-.mm-node.tier-gold .mm-circle{border-color:#F0D68A;background:#FFFCF1;}
+/* 思维导图（紧凑双列块，全端通用）：左列亲本上下叠放 → 折线汇合 → 右列结果；块在卡内排两列 */
+.mindmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:2px;}
+.mm-block{display:flex;align-items:center;justify-content:center;padding:10px 4px;border-radius:16px;background:rgba(255,253,248,.66);border:1px dashed #F0DEC0;overflow:hidden;}
+.mm-col{display:flex;flex-direction:column;align-items:center;gap:10px;width:84px;flex:none;}
+.mm-col.res{width:96px;}
+.mm-parent{display:flex;flex-direction:column;align-items:center;text-align:center;}
+.mm-link{flex:none;width:50px;height:158px;margin:0 -14px;overflow:visible;}
+.mm-link path{fill:none;stroke:#8C7258;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;opacity:.78;}
+.mm-circle{position:relative;width:56px;height:56px;flex:none;border-radius:50%;background:rgba(255,255,255,.75);border:1.5px solid #EADFC9;display:grid;place-items:center;}
+.mm-circle img{width:46px;height:46px;object-fit:contain;display:block;}
+.mm-circle i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(59,46,33,.12);}
+.mm-col.res .mm-circle{width:70px;height:70px;background:#fff;border-width:2px;box-shadow:0 2px 0 rgba(184,115,51,.10);}
+.mm-col.res .mm-circle img{width:58px;height:58px;}
+.mm-col.res.tier-blue .mm-circle{border-color:#C9D9FA;}
+.mm-col.res.tier-purple .mm-circle{border-color:#DFC9F3;}
+.mm-col.res.tier-gold .mm-circle{border-color:#F0D68A;background:#FFFCF1;}
 .mm-circle .tier-tag{top:-6px;right:-10px;box-shadow:0 0 0 2px #fffdf8;}
 .mm-name{margin-top:4px;font-size:11.5px;line-height:1.2;color:var(--ink-2);white-space:nowrap;}
-.mm-node.res .mm-name{font-weight:700;color:var(--ink);}
+.mm-col.res .mm-name{font-weight:700;color:var(--ink);}
+.has-mm > .recipes,.has-mm > .base-row{display:none;}
 .formula{
   display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:9px 10px;border-radius:14px;
   background:rgba(255,253,248,.72);border:1px dashed #F0DEC0;
@@ -312,9 +315,6 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px dotted #D9B27E
 @media (min-width:961px){
   .lib-layout{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:start;}
   .quick-nav{display:block;position:sticky;top:82px;background:rgba(255,253,248,.88);border:1px solid #F0E2CA;border-radius:16px;padding:10px 7px 8px;box-shadow:0 8px 18px -16px rgba(126,86,32,.35);}
-  .series-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
-  .mindmap{display:block;}
-  .has-mm > .recipes{display:none;}
   .formula{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:11px 12px;}
   .formula .rhs{display:contents;}
   .chip img.chip-fl{width:48px;height:48px;}
@@ -324,11 +324,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px dotted #D9B27E
   .chip .chip-c{font-size:12.5px;}
   .chip .chip-s{font-size:11px;}
 }
-/* 961~1100 两列太挤，退回单列让导图保持原尺寸 */
-@media (min-width:961px) and (max-width:1100px){
-  .series-grid{grid-template-columns:1fr;}
-}
-/* 平板 / 手机（≤960）：配方按内容排、随宽度自然折在 → 前；工具条改纵向两行，花片保持基础尺寸 */
+/* 平板 / 手机（≤960）：工具条改纵向两行，花片保持基础尺寸 */
 @media (max-width:960px){
   .formula{display:flex;flex-wrap:wrap;gap:4px;padding:9px 10px;}
   .formula .rhs{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
@@ -351,7 +347,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px dotted #D9B27E
   .hero{padding:24px 18px 20px;}
   .sec-card{padding:22px 16px;}
   .stats{grid-template-columns:repeat(2,1fr);}
-  .series-grid{grid-template-columns:1fr;}
+  .mindmap{grid-template-columns:1fr;}
   .flow{grid-template-columns:1fr;}
   .cell{width:36px;height:36px;}
   .cell img{width:34px;height:34px;}
@@ -390,7 +386,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px dotted #D9B27E
         <h2 id="codex-title"><span class="pre">花系</span>配色公式<small>14 花系 · 93 色</small></h2>
         <div class="rule-line"></div>
       </div>
-      <p>点分组或搜索筛选。每张卡先列基础色，再列杂交公式；蓝 / 紫 / 金 为子代品质档。</p>
+      <p>点分组或搜索筛选。每张卡是一张思维导图：左列亲本上下叠放、右列结果；蓝 / 紫 / 金 为子代品质档。</p>
     </div>
 
     <div class="toolbar">
@@ -703,80 +699,18 @@ function recipeHTML(rc, series){
     ${chip(rc.a, '', series)}<span class="op">+</span>${chip(rc.b, '', series)}<span class="rhs"><span class="op">→</span>${chip(rc.r, 'res tier-' + tierCls, series, tierCls)}</span>
   </div>`;
 }
-/* 思维导图（与图一致：左父右子、圆角粗折线汇合；自重配对时父节点画两份） */
+/* 思维导图（紧凑双列块，全端通用）：左列两位亲本上下叠放，右列结果；每个配方一块，卡内双列排 */
+function mmNode(series, c, isRes, tier){
+  const src = pic(series, c);
+  const body = src ? `<img src="${src}" alt="${fullName(series, c)}" loading="lazy">` : `<i style="background:${HEX[c] || '#DDD'}"></i>`;
+  const tag = isRes && tier ? `<span class="tier-tag ${tier}">${TIER[tier]}</span>` : '';
+  return `<div class="mm-parent"><span class="mm-circle">${body}${tag}</span><span class="mm-name">${fullName(series, c)}</span></div>`;
+}
 function mindmapHTML(s){
   if(!s.recipes.length) return '';
-  const byRes = {}; s.recipes.forEach(r => { byRes[r.r] = r; });
-  const depCache = {};
-  function dep(c){
-    if(depCache[c] != null) return depCache[c];
-    if(!byRes[c]) return depCache[c] = 0;
-    const r = byRes[c];
-    return depCache[c] = 1 + Math.max(dep(r.a), dep(r.b));
-  }
-  // 每棵结果树（sink）独立展开：树内按「列|花色」共享节点（自重配对画 twins 两份），树与树之间不复用，避免跨行拉出长竖线
-  const usedAsParent = new Set(); s.recipes.forEach(r => { usedAsParent.add(r.a); usedAsParent.add(r.b); });
-  const sinks = s.recipes.filter(r => !usedAsParent.has(r.r));
-  const nodes = [], edges = [];
-  let nextRow = 0;
-  sinks.forEach((sr, si) => {
-    const local = {};
-    function key(c, d, twin){ return si + '|' + d + '|' + c + (twin ? '#2' : ''); }
-    function ensure(c, d, twin){
-      const k = key(c, d, twin);
-      if(!local[k]){ const n = {c, d, twin:!!twin, isRes:!!byRes[c] && !twin, tier: byRes[c] ? byRes[c].t : null, row:null, done:false}; local[k] = n; nodes.push(n); }
-      return local[k];
-    }
-    function layout(c, d, twin){
-      const n = ensure(c, d, twin);
-      if(n.done || twin){ if(n.row === null) n.row = nextRow++; return n; }
-      n.done = true;
-      if(byRes[c]){
-        const r = byRes[c];
-        const pa = layout(r.a, d - 1, false);
-        const pb = r.a === r.b ? layout(r.b, d - 1, true) : layout(r.b, d - 1, false);
-        n.row = (pa.row + pb.row) / 2;
-        edges.push({res:n, pa, pb, d});
-      } else if(n.row === null) n.row = nextRow++;
-      return n;
-    }
-    layout(sr.r, dep(sr.r), false);
-  });
-  // 同一列内按行号排序后强制至少错开 1 行，避免平均值落到已有节点上重叠
-  const byCol = {};
-  nodes.forEach(n => { (byCol[n.d] = byCol[n.d] || []).push(n); });
-  Object.values(byCol).forEach(list => {
-    list.sort((a, b) => a.row - b.row);
-    for(let i = 1; i < list.length; i++) if(list[i].row < list[i-1].row + 1) list[i].row = list[i-1].row + 1;
-  });
-
-  const COL = 104, ROW = 112, PADX = 8, PADY = 6, NH = 96, RN = 30, RR = 34;
-  let maxD = 0, maxRow = 0;
-  nodes.forEach(n => { maxD = Math.max(maxD, n.d); maxRow = Math.max(maxRow, n.row); });
-  maxRow = Math.ceil(maxRow);
-  const W = PADX * 2 + (maxD + 1) * COL;
-  const H = PADY * 2 + maxRow * ROW + NH;
-  const cx = d => PADX + d * COL + COL / 2;
-  const top = row => PADY + row * ROW;
-  const cyc = n => top(n.row) + (n.isRes ? RR : RN);
-  const paths = [];
-  edges.forEach(e => {
-    const yR = cyc(e.res), xRes = cx(e.d) - RR, xP = cx(e.d - 1) + RN;
-    const mid = Math.round((xP + xRes) / 2);
-    [e.pa, e.pb].forEach(p => {
-      const y = cyc(p);
-      paths.push(`M${xP},${y.toFixed(1)} H${mid} V${yR.toFixed(1)} H${xRes}`);
-    });
-  });
-  const nodeHTML = nodes.map(n => {
-    const src = pic(s.name, n.c);
-    const body = src ? `<img src="${src}" alt="${fullName(s.name, n.c)}" loading="lazy">` : `<i style="background:${HEX[n.c] || '#DDD'}"></i>`;
-    const tag = n.isRes && n.tier ? `<span class="tier-tag ${n.tier}">${TIER[n.tier]}</span>` : '';
-    return `<div class="mm-node${n.isRes ? ' res tier-' + n.tier : ''}" style="left:${PADX + n.d * COL}px;top:${top(n.row)}px;width:${COL}px;height:${NH}px"><span class="mm-circle">${body}${tag}</span><span class="mm-name">${fullName(s.name, n.c)}</span></div>`;
-  }).join('');
-  return `<div class="mindmap" role="img" aria-label="${s.name}杂交配方思维导图"><div class="mindmap-in" data-w="${W}" style="width:${W}px;height:${H}px"><svg class="mm-lines" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${paths.map(p => `<path d="${p}"/>`).join('')}</svg>${nodeHTML}</div></div>`;
-}
-function cardHTML(s){
+  const blocks = s.recipes.map(rc => `<div class="mm-block"><div class="mm-col">${mmNode(s.name, rc.a)}${mmNode(s.name, rc.b)}</div><svg class="mm-link" viewBox="0 0 50 158" width="50" height="158" aria-hidden="true"><path d="M0,28 H25 V70 H49"/><path d="M0,112 H25 V70 H49"/></svg><div class="mm-col res tier-${rc.t}">${mmNode(s.name, rc.r, true, rc.t)}</div></div>`).join('');
+  return `<div class="mindmap" role="img" aria-label="${s.name}杂交配方思维导图">${blocks}</div>`;
+}function cardHTML(s){
   const baseHTML = s.base.map(c => chip(c, '', s.name)).join('');
   const recHTML = s.recipes.length
     ? s.recipes.map(rc => recipeHTML(rc, s.name)).join('')
@@ -804,18 +738,6 @@ function matches(s){
   return hay.includes(q);
 }
 const qnEl = document.getElementById('quickNav');
-/* 列宽小于导图原始宽度时整体等比缩小，避免两列卡片里出现横向滚动 */
-function fitMindmaps(){
-  document.querySelectorAll('.mindmap').forEach(m => {
-    const inner = m.firstElementChild; if(!inner) return;
-    const W = +inner.dataset.w || inner.offsetWidth;
-    inner.style.zoom = '';
-    const avail = m.clientWidth - 8;
-    if(!avail) return;
-    const z = Math.min(1, avail / W);
-    if(z < 0.995) inner.style.zoom = z.toFixed(3);
-  });
-}
 function buildQuickNav(shown){
   if(!qnEl) return;
   qnEl.innerHTML = SERIES.map(s => {
@@ -857,8 +779,6 @@ if(qnEl){
       if(cur) setQnActive(cur);
     });
   }, {passive: true});
-  let rzTick;
-  window.addEventListener('resize', () => { clearTimeout(rzTick); rzTick = setTimeout(fitMindmaps, 120); });
 }
 function render(){
   const list = SERIES.filter(matches);
@@ -866,7 +786,6 @@ function render(){
   const colorSum = list.reduce((n, s) => n + s.count, 0);
   countLine.innerHTML = `当前显示 <b>${list.length}</b> / 14 花系 · <b>${colorSum}</b> 种花色`;
   buildQuickNav(list);
-  fitMindmaps();
 }
 function buildFilters(){
   filtersEl.innerHTML = GROUPS.map(g =>
