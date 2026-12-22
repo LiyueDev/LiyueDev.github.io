@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星布谷地 · 花卉杂交图鉴</title>
+<link rel="icon" href="../assets/img/favicon.ico">
+<meta name="description" content="星布谷地花卉杂交图鉴：14 大花系、93 种花色的配色公式、杂交规则与高产摆法。">
+<style>
+@font-face{
+  font-family:"KaTong";
+  src:url("../assets/font/KaTongTiaoTiaoTi.ttf") format("truetype");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+:root{
+  --paper:#FFFDF8;
+  --cream-1:#FFF8EA;
+  --cream-2:#FFF4E0;
+  --line:#F7E7CB;
+  --line-2:#EEDCBB;
+  --ink:#3B2E21;
+  --ink-2:#6B5A45;
+  --ink-3:#A08D73;
+  --gold:#B87333;
+  --gold-soft:#FFF3D9;
+  --leaf:#79B45B;
+  --leaf-soft:#EEF6E6;
+  --sun:#FFDE00;
+  --blue:#2F6BEE;
+  --tier-blue-bg:#E3ECFF;
+  --tier-blue-tx:#2B56B8;
+  --tier-purple-bg:#F1E5FB;
+  --tier-purple-tx:#7A3FB8;
+  --tier-gold-bg:#FFF1CC;
+  --tier-gold-tx:#A86A0A;
+  --radius:22px;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --art:"KaTong","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(120,82,34,.05),0 16px 30px -18px rgba(126,86,32,.22);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;padding:0;color:var(--ink);
+  font-family:var(--sans);
+  background:
+    radial-gradient(circle at 12% 6%, rgba(255,222,0,.10) 0 140px, transparent 141px),
+    radial-gradient(circle at 88% 22%, rgba(121,180,91,.10) 0 180px, transparent 181px),
+    linear-gradient(180deg,#FFF9EE 0%,#FBEFD9 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.65;
+}
+img{max-width:100%;display:block;}
+button{font-family:inherit;}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 24px 60px;}
+
+/* ===== 顶部 ===== */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 4px 18px;}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--art);font-size:19px;color:var(--gold);letter-spacing:.03em;white-space:nowrap;min-width:0;}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 4px var(--leaf-soft);flex:none;}
+.top-pill{
+  display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;flex:none;
+  background:var(--gold-soft);border:1px solid #F5E3BF;color:var(--gold);
+  font-family:var(--art);font-size:14px;letter-spacing:.04em;white-space:nowrap;
+}
+.top-pill i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;}
+
+/* ===== 首屏 ===== */
+.hero{
+  background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:34px 34px 28px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,222,0,.22) 0 42%, transparent 43%);pointer-events:none;z-index:0;
+}
+.hero>*{position:relative;z-index:1;}
+.hero-kicker{font-size:12px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;font-weight:700;}
+h1{
+  margin:10px 0 0;font-family:var(--art);font-weight:400;font-size:clamp(34px,5.4vw,58px);
+  line-height:1.18;letter-spacing:.02em;color:var(--ink);
+}
+h1 .hl{color:var(--gold);}
+.hero-sub{margin:12px 0 0;max-width:760px;font-size:15px;color:var(--ink-2);line-height:1.85;}
+.hero-sub b{color:var(--ink);}
+.hero-figure{margin:24px 0 0;position:relative;border-radius:22px;overflow:hidden;border:1px solid #EAD7B6;background:#F7EAD3;}
+.hero-figure img{width:100%;height:clamp(230px,42vw,440px);object-fit:cover;}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;}
+.stat{
+  background:linear-gradient(180deg,var(--cream-1),var(--cream-2));border:1px solid var(--line);
+  border-radius:18px;padding:14px 16px;
+}
+.stat b{display:block;font-family:var(--art);font-weight:400;font-size:30px;line-height:1.1;color:var(--gold);}
+.stat span{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-2);}
+
+/* ===== 区块通用 ===== */
+section{margin-top:34px;}
+.sec-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:28px 30px;
+  box-shadow:var(--shadow);
+}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px;}
+.sec-head h2{
+  margin:0;font-family:var(--art);font-weight:400;font-size:clamp(24px,3.2vw,34px);letter-spacing:.02em;
+  display:flex;align-items:baseline;gap:10px;
+}
+.sec-head h2 .pre{color:var(--gold);}
+.sec-head h2 small{font-family:var(--sans);font-size:12.5px;font-weight:500;color:var(--ink-3);letter-spacing:.08em;}
+.sec-head p{margin:0;font-size:13px;color:var(--ink-3);max-width:460px;}
+.rule-line{width:54px;height:5px;border-radius:99px;background:linear-gradient(90deg,#F4C272,#E0A03A);margin:8px 0 0;}
+
+/* ===== 三要素 ===== */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.rule-card{
+  background:linear-gradient(180deg,var(--cream-1),var(--cream-2));border:1px solid var(--line);
+  border-radius:20px;padding:18px 18px 16px;position:relative;
+}
+.rule-num{
+  position:absolute;top:14px;right:16px;font-family:var(--art);font-size:15px;color:#D9BE90;letter-spacing:.04em;
+}
+.rule-icon{width:52px;height:52px;border-radius:15px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;margin-bottom:10px;overflow:hidden;}
+.rule-icon img{width:44px;height:44px;object-fit:contain;display:block;}
+.rule-card h3{margin:0;font-family:var(--art);font-weight:400;font-size:19px;color:var(--ink);letter-spacing:.03em;}
+.rule-card p{margin:6px 0 0;font-size:12.8px;line-height:1.78;color:var(--ink-2);}
+
+.strip{
+  margin-top:16px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;
+}
+.strip-item{
+  border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:14px 16px;
+}
+.strip-item h4{margin:0 0 8px;font-size:13px;color:var(--gold);font-family:var(--art);font-weight:400;font-size:15px;letter-spacing:.03em;}
+.tier-chain{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);}
+.tier-chain .arr{padding-bottom:16px;font-family:var(--art);color:#C9A36C;line-height:1;}
+.tier-fl{display:inline-flex;flex-direction:column;align-items:center;gap:2px;}
+.tier-fl img{width:46px;height:46px;object-fit:contain;display:block;}
+.tier-fl em{font-style:normal;font-size:10.5px;color:var(--ink-3);line-height:1.2;}
+.tier-pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;}
+.tier-pill.base{background:#F1ECE0;color:#6B5A45;}
+.tier-pill.blue{background:var(--tier-blue-bg);color:var(--tier-blue-tx);}
+.tier-pill.purple{background:var(--tier-purple-bg);color:var(--tier-purple-tx);}
+.tier-pill.gold{background:var(--tier-gold-bg);color:var(--tier-gold-tx);}
+.strip-item p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.8;}
+.strip-item p b{color:var(--ink);}
+
+/* ===== 花系图鉴 ===== */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.filters{display:flex;flex-wrap:wrap;gap:8px;}
+.fbtn{
+  border:1px solid var(--line);background:var(--cream-1);color:var(--ink-2);
+  border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;transition:all .18s ease;
+}
+.fbtn:hover{border-color:#E9CFA0;color:var(--ink);}
+.fbtn.active{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700;}
+.fbtn em{font-style:normal;opacity:.7;margin-left:4px;font-size:11.5px;}
+.search{
+  display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);
+  border-radius:999px;padding:7px 14px;min-width:280px;
+}
+.search svg{width:16px;height:16px;stroke:var(--ink-3);fill:none;stroke-width:1.8;stroke-linecap:round;}
+.search input{border:0;outline:0;background:transparent;font:inherit;font-size:13px;color:var(--ink);width:100%;}
+.search input::placeholder{color:var(--ink-3);}
+.count-line{font-size:12.5px;color:var(--ink-3);margin:0 0 12px;}
+.count-line b{color:var(--gold);font-family:var(--art);font-weight:400;font-size:14px;}
+
+.series-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.series-card{
+  background:linear-gradient(180deg,var(--cream-1),var(--cream-2));
+  border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;
+  display:flex;flex-direction:column;gap:12px;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.series-card:hover{transform:translateY(-2px);box-shadow:0 14px 26px -18px rgba(126,86,32,.35);border-color:#EFD7AC;}
+.s-head{display:flex;align-items:center;gap:12px;}
+.s-icon{
+  width:64px;height:64px;flex:none;border-radius:18px;background:var(--paper);border:1px solid var(--line);
+  display:grid;place-items:center;overflow:hidden;
+}
+.s-icon img{width:52px;height:52px;object-fit:contain;}
+.s-title{margin:0;font-family:var(--art);font-weight:400;font-size:22px;letter-spacing:.03em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.s-title .cnt{font-family:var(--sans);font-size:11.5px;font-weight:700;color:var(--gold);background:var(--gold-soft);border:1px solid #F5E3BF;border-radius:999px;padding:2px 9px;letter-spacing:.02em;}
+.s-src{margin:3px 0 0;font-size:12px;color:var(--ink-3);}
+.base-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.base-lab{font-size:11.5px;color:var(--ink-3);letter-spacing:.06em;margin-right:2px;}
+
+.chip{
+  display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:6px 6px 5px;border-radius:14px;
+  background:var(--paper);border:1px solid #F0E2CA;color:var(--ink);white-space:nowrap;line-height:1.25;
+}
+.chip img.chip-fl{width:40px;height:40px;object-fit:contain;flex:none;display:block;margin-bottom:1px;}
+.chip i{width:16px;height:16px;border-radius:50%;flex:none;margin:12px 0;border:1px solid rgba(59,46,33,.12);box-shadow:inset 0 1px 1px rgba(255,255,255,.5);}
+.chip .chip-c{font-size:12px;}
+.chip .chip-s{font-size:10.5px;color:var(--ink-3);letter-spacing:.02em;}
+.chip.res{position:relative;background:#fff;border-color:#EBD7B4;box-shadow:0 1px 0 rgba(184,115,51,.10);}
+.chip.res img.chip-fl{width:44px;height:44px;}
+.chip.res i{width:18px;height:18px;margin:13px 0;}
+.chip.res .chip-c{font-weight:700;}
+.chip.res .chip-s{color:var(--ink-2);}
+.chip.res.tier-blue{border-color:#C9D9FA;}
+.chip.res.tier-purple{border-color:#DFC9F3;}
+.chip.res.tier-gold{border-color:#F0D68A;background:#FFFCF1;}
+.tier-tag{
+  position:absolute;top:-7px;right:-7px;
+  display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 6px;border-radius:999px;
+  font-size:10px;font-weight:700;letter-spacing:.04em;box-shadow:0 0 0 2px var(--paper);
+}
+.tier-tag.blue{background:var(--tier-blue-bg);color:var(--tier-blue-tx);}
+.tier-tag.purple{background:var(--tier-purple-bg);color:var(--tier-purple-tx);}
+.tier-tag.gold{background:var(--tier-gold-bg);color:var(--tier-gold-tx);}
+
+.recipes{display:flex;flex-direction:column;gap:8px;}
+.formula{
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:9px 10px;border-radius:14px;
+  background:rgba(255,253,248,.72);border:1px dashed #F0DEC0;
+}
+.formula .rhs{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+.formula .op{font-family:var(--art);font-size:14px;color:#C9A36C;line-height:1;padding:0 1px;}
+.s-note{margin:0;font-size:11.5px;color:var(--ink-3);line-height:1.7;}
+.s-note b{color:var(--gold);font-weight:700;}
+.empty-msg{grid-column:1/-1;text-align:center;padding:36px 12px;color:var(--ink-3);font-size:14px;}
+
+/* ===== 判定流程 ===== */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:step;}
+.flow-step{
+  background:linear-gradient(180deg,var(--cream-1),var(--cream-2));border:1px solid var(--line);
+  border-radius:18px;padding:16px 14px 14px;position:relative;
+}
+.flow-step::before{
+  counter-increment:step;content:counter(step);
+  display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;
+  background:var(--gold);color:#fff;font-family:var(--art);font-size:15px;margin-bottom:9px;
+}
+.flow-step h4{margin:0;font-family:var(--art);font-weight:400;font-size:16px;letter-spacing:.02em;}
+.flow-step p{margin:5px 0 0;font-size:12.3px;line-height:1.75;color:var(--ink-2);}
+.flow-foot{margin:14px 0 0;font-size:12px;color:var(--ink-3);line-height:1.75;}
+.flow-foot b{color:var(--gold);}
+
+/* ===== 摆法 ===== */
+.layout-box{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:start;}
+.demo-panel{
+  background:linear-gradient(180deg,var(--cream-1),var(--cream-2));border:1px solid var(--line);
+  border-radius:20px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.grid{display:grid;gap:6px;}
+.cell{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  border:1px solid transparent;
+}
+.cell img{width:38px;height:38px;object-fit:contain;display:block;}
+.cell.blank{background:rgba(255,253,248,.55);border:1px dashed #EAD7B6;}
+.cell.a{background:#FFF3DF;border-color:#F0CF95;}
+.cell.b{background:#EAF4FF;border-color:#B9D4F2;}
+.demo-legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--ink-2);}
+.demo-legend span{display:inline-flex;align-items:center;gap:5px;}
+.demo-legend img{width:26px;height:26px;object-fit:contain;display:block;}
+.demo-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;}
+.demo-legend .le{background:rgba(255,253,248,.7);border:1px dashed #E0C9A0;}
+.layout-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.lbtn{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--ink-2);cursor:pointer;transition:all .18s;}
+.lbtn.active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700;}
+.layout-info h4{margin:0 0 6px;font-family:var(--art);font-weight:400;font-size:20px;letter-spacing:.02em;}
+.layout-info p{margin:0 0 12px;font-size:13px;line-height:1.85;color:var(--ink-2);}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.metric{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:10px 12px;}
+.metric b{display:block;font-family:var(--art);font-weight:400;font-size:23px;color:var(--gold);line-height:1.15;}
+.metric span{font-size:11.5px;color:var(--ink-3);}
+.tips{margin:14px 0 0;padding:12px 16px;border-radius:14px;background:var(--gold-soft);border:1px dashed #F0CE93;font-size:12.5px;line-height:1.85;color:#7A5A2E;}
+.tips b{color:var(--gold);}
+
+/* ===== 实拍 ===== */
+.gallery{display:block;}
+.shot{margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--cream-1);position:relative;}
+.shot img{width:100%;height:clamp(220px,46vw,480px);object-fit:cover;}
+.shot figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,253,248,.92);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--ink-2);}
+
+/* ===== 页脚 ===== */
+footer{margin-top:34px;padding:22px 6px 0;border-top:1px dotted var(--line-2);font-size:12px;color:var(--ink-3);line-height:1.9;}
+footer .sign{margin-top:8px;text-align:center;font-style:italic;font-family:var(--art);font-size:14px;color:var(--gold);letter-spacing:.04em;}
+footer a{color:var(--gold);text-decoration:none;border-bottom:1px dotted #D9B27E;margin-left:8px;white-space:nowrap;}
+
+/* ===== 响应式 ===== */
+/* 桌面（>960）：一条配方铺满整行——三个等宽花片 + 中间的 + / →，右侧不留大片空白；花片放大 */
+@media (min-width:961px){
+  .formula{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:11px 12px;}
+  .formula .rhs{display:contents;}
+  .chip img.chip-fl{width:48px;height:48px;}
+  .chip.res img.chip-fl{width:54px;height:54px;}
+  .chip i{width:18px;height:18px;margin:15px 0;}
+  .chip.res i{width:20px;height:20px;margin:17px 0;}
+  .chip .chip-c{font-size:12.5px;}
+  .chip .chip-s{font-size:11px;}
+}
+/* 平板 / 手机（≤960）：配方按内容排、随宽度自然折在 → 前；工具条改纵向两行，花片保持基础尺寸 */
+@media (max-width:960px){
+  .formula{display:flex;flex-wrap:wrap;gap:4px;padding:9px 10px;}
+  .formula .rhs{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+  .toolbar{flex-direction:column;align-items:stretch;gap:10px;}
+  .filters{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 4px;margin:-2px -2px -2px;}
+  .filters::-webkit-scrollbar{display:none;}
+  .fbtn{flex:none;}
+  .search{min-width:0;width:100%;}
+  .rules{grid-template-columns:repeat(2,1fr);}
+  .flow{grid-template-columns:repeat(2,1fr);}
+  .strip{grid-template-columns:1fr;}
+  .layout-box{grid-template-columns:1fr;}
+}
+@media (max-width:720px){
+  .wrap{padding:18px 14px 46px;}
+  .topbar{gap:8px;padding-bottom:14px;}
+  .brand{font-size:16px;gap:8px;}
+  .brand .dot{width:8px;height:8px;box-shadow:0 0 0 3px var(--leaf-soft);}
+  .top-pill{height:30px;padding:0 12px;font-size:12px;gap:6px;}
+  .hero{padding:24px 18px 20px;}
+  .sec-card{padding:22px 16px;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .series-grid{grid-template-columns:1fr;}
+  .flow{grid-template-columns:1fr;}
+  .cell{width:36px;height:36px;}
+  .cell img{width:34px;height:34px;}
+  .search{min-width:0;flex:1 1 100%;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 顶栏 ===== -->
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span>星布谷地 · Petit Planet</div>
+    <div class="top-pill"><i></i>花卉杂交图鉴</div>
+  </div>
+
+  <!-- ===== 首屏 ===== -->
+  <header class="hero">
+    <div class="hero-kicker">Flower Hybrid Guide · 2026.12</div>
+    <h1>花卉杂交<span class="hl">图鉴</span></h1>
+    <div class="stats">
+      <div class="stat"><b>14</b><span>大花系（3 基础色 + 杂交色）</span></div>
+      <div class="stat"><b>93</b><span>种花色</span></div>
+      <div class="stat"><b>48</b><span>条已确认配色公式</span></div>
+      <div class="stat"><b>4</b><span>品质档：基础 → 蓝 → 紫 → 金</span></div>
+    </div>
+  </header>
+
+  <!-- ===== 花系图鉴 ===== -->
+  <section class="sec-card" aria-labelledby="codex-title">
+    <div class="sec-head">
+      <div>
+        <h2 id="codex-title"><span class="pre">花系</span>配色公式<small>14 花系 · 93 色</small></h2>
+        <div class="rule-line"></div>
+      </div>
+      <p>点分组或搜索筛选。每张卡先列基础色，再列杂交公式；蓝 / 紫 / 金 为子代品质档。</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters" id="filters" role="group" aria-label="花系分组筛选"></div>
+      <label class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="search" type="search" placeholder="搜花系或花色，如：黑绒 / 紫霞" autocomplete="off">
+      </label>
+    </div>
+    <p class="count-line" id="countLine"></p>
+    <div class="series-grid" id="seriesGrid"></div>
+  </section>
+
+  <!-- ===== 三要素 ===== -->
+  <section class="sec-card" aria-labelledby="rules-title">
+    <div class="sec-head">
+      <div>
+        <h2 id="rules-title"><span class="pre">杂交</span>三要素</h2>
+        <div class="rule-line"></div>
+      </div>
+      <p>官方教程原话：同一种花株相邻种植 + 每天浇水，新的一天在相邻空地长出更稀有的新花株。</p>
+    </div>
+    <div class="rules">
+      <div class="rule-card">
+        <div class="rule-num">01</div>
+        <div class="rule-icon"><img src="assets/flowers/月季/粉月季.webp" alt="月季" loading="lazy"></div>
+        <h3>同系相邻</h3>
+        <p>只有同一花系才能杂交（百合只能配百合）。两株在周围 8 格内即可，横、竖、斜都算；颜色对得上配方就能出，同档互配、跨档配对都有。</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">02</div>
+        <div class="rule-icon"><img src="assets/flowers/风铃草/淡蓝风铃草.webp" alt="风铃草" loading="lazy"></div>
+        <h3>每日浇水</h3>
+        <p>自己每天每朵只能浇 1 次，浇水是出花的门槛；好友 / 访客 / 友邻帮浇会再提高概率，雨天雪天自动算浇。</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">03</div>
+        <div class="rule-icon"><img src="assets/flowers/雏菊/白雏菊.webp" alt="雏菊" loading="lazy"></div>
+        <h3>旁留空地</h3>
+        <p>亲本周围 8 格里至少要有 1 个空位，新花才会落下来；落点优先上下左右，其次斜角。</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">04</div>
+        <div class="rule-icon"><img src="assets/flowers/向日葵/黄向日葵.webp" alt="向日葵" loading="lazy"></div>
+        <h3>次日出花</h3>
+        <p>每天 6:00 结算，结果随机；花苞阶段即可参与。杂交新花周期 1 天，基础花种从种子起要 2 天成熟。</p>
+      </div>
+    </div>
+    <div class="strip">
+      <div class="strip-item">
+        <h4>品质链：白 → 蓝 → 紫 → 金</h4>
+        <div class="tier-chain">
+          <span class="tier-fl"><img src="assets/flowers/冰凌花/白冰凌花.webp" alt="白色冰凌花"><span class="tier-pill base">基础色</span><em>白色冰凌花</em></span><span class="arr">→</span>
+          <span class="tier-fl"><img src="assets/flowers/冰凌花/奶黄冰凌花.webp" alt="奶黄色冰凌花"><span class="tier-pill blue">蓝品</span><em>奶黄色冰凌花</em></span><span class="arr">→</span>
+          <span class="tier-fl"><img src="assets/flowers/冰凌花/浅蓝冰凌花.webp" alt="浅蓝色冰凌花"><span class="tier-pill purple">紫品</span><em>浅蓝色冰凌花</em></span><span class="arr">→</span>
+          <span class="tier-fl"><img src="assets/flowers/冰凌花/寒霜冰凌花.webp" alt="寒霜色冰凌花"><span class="tier-pill gold">金品</span><em>寒霜色冰凌花</em></span>
+        </div>
+        <p style="margin-top:8px;">子代比亲本里较高的那一档再高一档，表里 48 条公式无一例外；同档互配、跨档配对都能出（如 白 + 奶黄 → 浅蓝）。</p>
+      </div>
+      <div class="strip-item">
+        <h4>每日上限 &amp; 采摘退化</h4>
+        <p>每日新增杂交花：<b>蓝 10 / 紫 8 / 金 6</b>。杂交花反复采摘会退回基础色：<b>蓝 7 次 / 紫 6 次 / 金 5 次</b>；剩余最后 1 次时用铲子整株挖起可留住造型。<br><b>个人发现（待核实）：</b>同档花互配时，如果没出下一档、而是出了同档的「母本花」，这颗不占用当日杂交新花上限。</p>
+      </div>
+      <div class="strip-item">
+        <h4>第三基础色 &amp; 种子</h4>
+        <p>原生花系每个星球起步 2 个基础色，<b>第 3 个基础色要露卡树 Lv.13</b>（高山区域）；星海花系基础色只来自小岛 / 星海旅行。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 判定流程 ===== -->
+  <section class="sec-card" aria-labelledby="flow-title">
+    <div class="sec-head">
+      <div>
+        <h2 id="flow-title"><span class="pre">每天 6:00</span> 发生了什么</h2>
+        <div class="rule-line"></div>
+      </div>
+      <p>玩家社区逆向拆解的判定流程，可用来理解「为什么留空地、为什么三列以上就不行」。</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step">
+        <h4>逐株遍历</h4>
+        <p>系统按随机顺序遍历全岛花卉，逐株处理，不是按花丛整体算。</p>
+      </div>
+      <div class="flow-step">
+        <h4>掷一次概率骰</h4>
+        <p>只对「已浇水且未锁定」的花掷一次。单株成功率只与浇水、好友帮浇次数和保底计数有关，和摆法无关。</p>
+      </div>
+      <div class="flow-step">
+        <h4>找配偶花</h4>
+        <p>在周围 8 格里找同花系、颜色能对上配方的配偶花（同档、跨档都行）。</p>
+      </div>
+      <div class="flow-step">
+        <h4>找空位落子</h4>
+        <p>周围 8 格要有空位。子代按就近顺序落子：上下左右优先，其次斜角。</p>
+      </div>
+      <div class="flow-step">
+        <h4>锁定 &amp; 查名额</h4>
+        <p>成功后双亲当日互相锁定，不能再配；再查当日品质名额（蓝 10 / 紫 8 / 金 6），满额不出。</p>
+      </div>
+    </div>
+    <p class="flow-foot">
+      ⓘ 该流程为社区基于三测录像的拆解，非官方文档，作者也标注「以官方为准」；但「逐株遍历 + 单配偶锁定 + 邻近落点」能解释目前绝大多数种植现象。
+    </p>
+  </section>
+
+  <!-- ===== 摆法 ===== -->
+  <section class="sec-card" aria-labelledby="layout-title">
+    <div class="sec-head">
+      <div>
+        <h2 id="layout-title"><span class="pre">高产</span>摆法：2 列棋盘格</h2>
+        <div class="rule-line"></div>
+      </div>
+      <p>单株成功率不受摆法影响，摆法只决定「有多少株能判定」和「有没有空位落子」。</p>
+    </div>
+    <div class="layout-box">
+      <div class="demo-panel">
+        <div class="layout-tabs" role="tablist" aria-label="摆法切换">
+          <button class="lbtn active" data-layout="chess" type="button" role="tab">2×5 棋盘格</button>
+          <button class="lbtn" data-layout="cross" type="button" role="tab">十字式 4+1</button>
+        </div>
+        <div id="layoutGrid" class="grid" aria-live="polite"></div>
+        <div class="demo-legend">
+          <span><img src="assets/flowers/月季/粉月季.webp" alt="粉色月季" loading="lazy">A：粉色月季</span>
+          <span><img src="assets/flowers/月季/蓝月季.webp" alt="蓝色月季" loading="lazy">B：蓝色月季</span>
+          <span><i class="le"></i>空地</span>
+        </div>
+      </div>
+      <div class="layout-info">
+        <h4 id="layoutName">2×5 棋盘格（推荐）</h4>
+        <p id="layoutDesc"></p>
+        <div class="metrics">
+          <div class="metric"><b id="mPlants">10</b><span>株数</span></div>
+          <div class="metric"><b id="mMax">5</b><span>单日理论上限（朵）</span></div>
+          <div class="metric"><b id="mUse">100%</b><span>可参与判定的株占比</span></div>
+        </div>
+        <div class="tips">
+          <b>摆的时候记住：</b>2 列条带的左右两侧、上下两端都要留空（空位只在外侧）；两条花带之间至少隔 1 列；3 列以上中列八格全满，永远出不了花。<br>
+          <b>别贴边：</b>斜角同色相邻时，如果检索不优先异色、且该颜色有自交配方（如青 + 青、绿 + 绿、红 + 红），可能出别的颜色，建议先小规模实测。<br>
+          <b>图里配色：</b>A 用粉色月季、B 用蓝色月季，本身就是一条真配方「粉 + 蓝 → 紫霞（蓝品）」，换成别的同系异色对摆法不变。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 实拍 ===== -->
+  <section class="sec-card" aria-labelledby="gallery-title">
+    <div class="sec-head">
+      <div>
+        <h2 id="gallery-title"><span class="pre">花田</span>实拍</h2>
+        <div class="rule-line"></div>
+      </div>
+      <p>塔法星球 · 炽霞帝王花田实拍。</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot">
+        <img src="assets/protea-field.jpg" alt="塔法星球炽霞帝王花田" loading="lazy">
+        <figcaption>塔法星球 · 炽霞帝王花田</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer>
+    <span>内容仅供攻略参考，以游戏内实际为准。整理于 2026-12-21。</span>
+    <a href="../index.html">← 黎月作品集</a>
+    <div class="sign">黎月 - Liyue · 星布谷地 Petit Planet</div>
+  </footer>
+</div>
+
+<script>
+/* ===== 数据：14 花系 ===== */
+const HEX = {
+  '白':'#F6F3EA','黄':'#F3C544','青':'#5FB8B2','红':'#DF4E44','绿':'#7EB356','粉':'#F090A8','蓝':'#4E70D8','紫':'#9B6CD8','橘':'#F08A3C','橙':'#F08A3C',
+  '奶桃':'#F6B7A2','奶黄':'#F7DC7D','灿黄':'#F2B03C','紫霞':'#B27BDC','黑绒':'#3F2433',
+  '淡粉':'#F6C4CE','青夏':'#8BD1A6','堇紫':'#8C6FD2','炽橙':'#E8722B','瑰茶':'#C2566C','炽霞':'#F08B55','雀黄':'#F5D450',
+  '浅粉':'#F8C5CE','淡蓝':'#A9C9F1','绯粉':'#F193B1','星漫':'#8E7BE0','嫣紫':'#B06BC4',
+  '鹅黄':'#E9CB4E','嫣红':'#D85065','嫣夜':'#7B4A8F','星什':'#3D5BC8','雾绒':'#5D4560',
+  '炽金':'#F0B738','玉金':'#F4CE6A','香槟':'#F2D3A2','霞粉':'#F29AA5','绮霞':'#F2A05C',
+  '蓝白':'#BFD7F6','摇篮':'#A6C7F3','寒霜':'#A9D9EF',
+  '浅紫':'#BCA6EA','朝颜':'#F4A9B8','浅蓝':'#9FC3F1'
+};
+const TIER = {blue:'蓝', purple:'紫', gold:'金'};
+const GROUPS = [
+  {id:'all', name:'全部', count:14},
+  {id:'hx-regular', name:'禾夏·常驻', count:3},
+  {id:'tf-regular', name:'塔法·常驻', count:3},
+  {id:'hx-sea', name:'禾夏·星海', count:3},
+  {id:'tf-sea', name:'塔法·星海', count:3},
+  {id:'snow', name:'沐雪季', count:1},
+  {id:'all-area', name:'全区域', count:1}
+];
+const ICON = {
+  lily:'assets/flowers/百合/黑绒百合.webp',
+  daisy:'assets/flowers/雏菊/堇紫雏菊.webp',
+  rose:'assets/flowers/月季/紫霞月季.webp',
+  sunflower:'assets/flowers/向日葵/淡粉向日葵.webp',
+  protea:'assets/flowers/帝王花/炽霞帝王花.webp',
+  amaryllis:'assets/flowers/朱顶红/青夏朱顶红.webp',
+  bellflower:'assets/flowers/风铃草/星漫风铃草.webp',
+  dahlia:'assets/flowers/小丽花/嫣紫小丽花.webp',
+  stock:'assets/flowers/紫罗兰/星什紫罗兰.webp',
+  agapanthus:'assets/flowers/百子莲/蓝白百子莲.webp',
+  canna:'assets/flowers/美人蕉/炽金美人蕉.webp',
+  mossrose:'assets/flowers/大花马齿苋/霞粉大花马齿苋.webp',
+  adonis:'assets/flowers/冰凌花/寒霜冰凌花.webp',
+  petunia:'assets/icon-petunia.webp'
+};
+/* 花色 → 实物花图。文件按「花系/颜色+花系.webp」归档，个别译名不同走别名 */
+const PIC_ALIAS = {
+  '紫罗兰|紫':'紫罗兰',
+  '紫罗兰|雾绒':'黑绒紫罗兰',
+  '百子莲|摇篮':'摇蓝百子莲',
+  '大花马齿苋|绮霞':'炽霞大花马齿苋'
+};
+/* 暂无实物图的颜色：矮牵牛整系未收录，美人蕉「香槟」缺图，继续用色点 */
+const NO_PIC = new Set(['矮牵牛|白','矮牵牛|红','矮牵牛|紫','美人蕉|香槟']);
+function pic(series, name){
+  if(NO_PIC.has(series + '|' + name)) return '';
+  const file = PIC_ALIAS[series + '|' + name] || (name + series);
+  return `assets/flowers/${series}/${file}.webp`;
+}
+
+const SERIES = [
+  {id:'adonis', group:'snow', name:'冰凌花', src:'沐雪季限定 · 禾夏 H84 小岛', count:7, icon:ICON.adonis,
+   base:['白','红','橙'],
+   recipes:[{a:'白',b:'红',r:'奶桃',t:'blue'},{a:'白',b:'橙',r:'奶黄',t:'blue'},{a:'白',b:'奶黄',r:'浅蓝',t:'purple'},{a:'白',b:'浅蓝',r:'寒霜',t:'gold'}], note:''},
+
+  {id:'lily', group:'hx-regular', name:'百合', src:'禾夏星球 · 格连商店', count:6, icon:ICON.lily,
+   base:['白','黄','青'],
+   recipes:[{a:'白',b:'黄',r:'灿黄',t:'blue'},{a:'青',b:'青',r:'紫霞',t:'blue'},{a:'紫霞',b:'紫霞',r:'黑绒',t:'purple'}], note:''},
+  {id:'daisy', group:'hx-regular', name:'雏菊', src:'禾夏星球 · 格连商店', count:6, icon:ICON.daisy,
+   base:['白','黄','青'],
+   recipes:[{a:'白',b:'黄',r:'淡粉',t:'blue'},{a:'青',b:'青',r:'青夏',t:'blue'},{a:'淡粉',b:'青夏',r:'堇紫',t:'purple'}], note:'「淡粉」在部分攻略里译作「香槟」。'},
+  {id:'rose', group:'hx-regular', name:'月季', src:'禾夏星球 · 格连商店', count:6, icon:ICON.rose,
+   base:['粉','蓝','青'],
+   recipes:[{a:'粉',b:'蓝',r:'紫霞',t:'blue'},{a:'青',b:'青',r:'奶黄',t:'blue'},{a:'紫霞',b:'紫霞',r:'黑绒',t:'purple'}], note:''},
+
+  {id:'sunflower', group:'tf-regular', name:'向日葵', src:'塔法星球 · 格连商店', count:6, icon:ICON.sunflower,
+   base:['红','黄','绿'],
+   recipes:[{a:'红',b:'黄',r:'炽橙',t:'blue'},{a:'绿',b:'绿',r:'奶黄',t:'blue'},{a:'奶黄',b:'炽橙',r:'淡粉',t:'purple'}], note:''},
+  {id:'protea', group:'tf-regular', name:'帝王花', src:'塔法星球 · 格连商店', count:6, icon:ICON.protea,
+   base:['白','紫','红'],
+   recipes:[{a:'白',b:'紫',r:'奶桃',t:'blue'},{a:'红',b:'红',r:'瑰茶',t:'blue'},{a:'瑰茶',b:'瑰茶',r:'炽霞',t:'purple'}], note:''},
+  {id:'amaryllis', group:'tf-regular', name:'朱顶红', src:'塔法星球 · 格连商店', count:6, icon:ICON.amaryllis,
+   base:['白','红','橘'],
+   recipes:[{a:'白',b:'红',r:'奶桃',t:'blue'},{a:'橘',b:'橘',r:'雀黄',t:'blue'},{a:'雀黄',b:'雀黄',r:'青夏',t:'purple'}], note:''},
+
+  {id:'bellflower', group:'hx-sea', name:'风铃草', src:'禾夏星海旅行 · 小岛（H83 / H84）', count:7, icon:ICON.bellflower,
+   base:['白','黄','青'],
+   recipes:[{a:'白',b:'白',r:'浅粉',t:'blue'},{a:'黄',b:'青',r:'淡蓝',t:'blue'},{a:'黄',b:'浅粉',r:'绯粉',t:'purple'},{a:'绯粉',b:'淡蓝',r:'星漫',t:'gold'}], note:''},
+  {id:'dahlia', group:'hx-sea', name:'小丽花', src:'禾夏星海旅行 · 小岛（H83 / H84）', count:7, icon:ICON.dahlia,
+   base:['黄','青','橙'],
+   recipes:[{a:'黄',b:'青',r:'奶黄',t:'blue'},{a:'黄',b:'橙',r:'淡粉',t:'blue'},{a:'奶黄',b:'淡粉',r:'奶桃',t:'purple'},{a:'淡粉',b:'淡粉',r:'嫣紫',t:'purple'}], note:''},
+  {id:'stock', group:'hx-sea', name:'紫罗兰', src:'禾夏星海旅行 · 小岛（H83 / H84）', count:8, icon:ICON.stock,
+   base:['粉','青','紫'],
+   recipes:[{a:'粉',b:'青',r:'鹅黄',t:'blue'},{a:'粉',b:'紫',r:'嫣红',t:'blue'},{a:'紫',b:'嫣红',r:'嫣夜',t:'purple'},{a:'鹅黄',b:'嫣夜',r:'星什',t:'gold'},{a:'嫣夜',b:'嫣夜',r:'雾绒',t:'gold'}],
+   note:'「星什」部分攻略写作「星针」；「雾绒」部分攻略写作「黑绒」。'},
+
+  {id:'agapanthus', group:'tf-sea', name:'百子莲', src:'塔法星海旅行 · 小岛（T31）', count:7, icon:ICON.agapanthus,
+   base:['白','蓝','紫'],
+   recipes:[{a:'白',b:'紫',r:'奶桃',t:'blue'},{a:'白',b:'蓝',r:'蓝白',t:'blue'},{a:'紫',b:'奶桃',r:'黑绒',t:'purple'},{a:'白',b:'蓝白',r:'摇篮',t:'purple'}],
+   note:'「摇篮」部分资料写作「摇蓝」。'},
+  {id:'canna', group:'tf-sea', name:'美人蕉', src:'塔法星海旅行 · 小岛（T31）', count:7, icon:ICON.canna,
+   base:['黄','红','橙'],
+   recipes:[{a:'黄',b:'黄',r:'炽金',t:'blue'},{a:'红',b:'橙',r:'奶桃',t:'blue'},{a:'炽金',b:'炽金',r:'玉金',t:'purple'},{a:'玉金',b:'奶桃',r:'香槟',t:'gold'}], note:''},
+  {id:'mossrose', group:'tf-sea', name:'大花马齿苋', src:'塔法星海旅行 · 小岛（T31）', count:8, icon:ICON.mossrose,
+   base:['白','黄','紫'],
+   recipes:[{a:'黄',b:'紫',r:'炽橙',t:'blue'},{a:'白',b:'紫',r:'嫣红',t:'blue'},{a:'白',b:'嫣红',r:'奶桃',t:'purple'},{a:'奶桃',b:'奶桃',r:'霞粉',t:'gold'},{a:'黄',b:'奶桃',r:'绮霞',t:'gold'}],
+   note:'「绮霞」部分攻略写作「炽霞」。'},
+
+  {id:'petunia', group:'all-area', name:'矮牵牛', src:'全区域可种 · 基础色：白 / 红 / 紫', count:6, icon:ICON.petunia,
+   base:['白','红','紫'],
+   recipes:[],
+   note:'<b>待确认：</b>已知有 3 种杂交色 —— 浅紫（蓝）、朝颜（蓝）、浅蓝（紫），但配对组合社区暂未定位，进游戏试出来后可自行补全。'}
+];
+
+/* ===== 渲染 ===== */
+const state = {group:'all', q:''};
+const gridEl = document.getElementById('seriesGrid');
+const countLine = document.getElementById('countLine');
+const filtersEl = document.getElementById('filters');
+
+function isPictured(series, name){
+  return !!pic(series, name);
+}
+/* 全称：色名 + 色 + 花系（白色冰凌花、奶桃色冰凌花），卡片里色名与花系分两行叠放 */
+function fullName(series, name){
+  return name + '色' + series;
+}
+function chip(name, extra, series, badge){
+  const src = series ? pic(series, name) : '';
+  const body = src
+    ? `<img class="chip-fl" src="${src}" alt="${fullName(series, name)}" loading="lazy">`
+    : `<i style="background:${HEX[name] || '#DDD'}"></i>`;
+  const label = series
+    ? `<span class="chip-c">${name}色</span><span class="chip-s">${series}</span>`
+    : name;
+  const tag = badge ? `<span class="tier-tag ${badge}">${TIER[badge]}</span>` : '';
+  return `<span class="chip ${extra||''}">${body}${label}${tag}</span>`;
+}
+function recipeHTML(rc, series){
+  const tierCls = rc.t;
+  return `<div class="formula">
+    ${chip(rc.a, '', series)}<span class="op">+</span>${chip(rc.b, '', series)}<span class="rhs"><span class="op">→</span>${chip(rc.r, 'res tier-' + tierCls, series, tierCls)}</span>
+  </div>`;
+}
+function cardHTML(s){
+  const baseHTML = s.base.map(c => chip(c, '', s.name)).join('');
+  const recHTML = s.recipes.length
+    ? s.recipes.map(rc => recipeHTML(rc, s.name)).join('')
+    : `<p class="s-note" style="padding:8px 2px;">该花系有 3 种杂交色：浅紫（蓝）、朝颜（蓝）、浅蓝（紫），配方组合待确认。</p>`;
+  return `<article class="series-card">
+    <div class="s-head">
+      <div class="s-icon"><img src="${s.icon}" alt="${s.name}" loading="lazy"></div>
+      <div>
+        <h3 class="s-title">${s.name}<span class="cnt">${s.count} 色</span></h3>
+        <p class="s-src">${s.src}</p>
+      </div>
+    </div>
+    <div class="base-row"><span class="base-lab">基础色</span>${baseHTML}</div>
+    <div class="recipes">${recHTML}</div>
+    ${s.note ? `<p class="s-note">${s.note}</p>` : ''}
+  </article>`;
+}
+function matches(s){
+  if(state.group !== 'all' && s.group !== state.group) return false;
+  const q = state.q.trim().toLowerCase();
+  if(!q) return true;
+  const hay = [s.name, ...s.base, ...s.base.map(c => fullName(s.name, c)),
+    ...s.recipes.flatMap(r => [r.a, r.b, r.r, fullName(s.name, r.a), fullName(s.name, r.b), fullName(s.name, r.r)])].join(' ').toLowerCase();
+  return hay.includes(q);
+}
+function render(){
+  const list = SERIES.filter(matches);
+  gridEl.innerHTML = list.length ? list.map(cardHTML).join('') : `<div class="empty-msg">没有找到匹配的花系或花色，换个关键词试试～</div>`;
+  const colorSum = list.reduce((n, s) => n + s.count, 0);
+  countLine.innerHTML = `当前显示 <b>${list.length}</b> / 14 花系 · <b>${colorSum}</b> 种花色`;
+}
+function buildFilters(){
+  filtersEl.innerHTML = GROUPS.map(g =>
+    `<button class="fbtn ${state.group===g.id?'active':''}" data-group="${g.id}" type="button" aria-pressed="${state.group===g.id}">${g.name}<em>${g.count}</em></button>`
+  ).join('');
+}
+filtersEl.addEventListener('click', e => {
+  const btn = e.target.closest('.fbtn');
+  if(!btn) return;
+  state.group = btn.dataset.group;
+  buildFilters();
+  render();
+});
+document.getElementById('search').addEventListener('input', e => {
+  state.q = e.target.value;
+  render();
+});
+buildFilters();
+render();
+
+/* ===== 摆法演示 ===== */
+const LAYOUTS = {
+  chess: {
+    name:'2×5 棋盘格（推荐）',
+    desc:'2 列 × 5 行，A、B 逐行交替。每株正交邻居全是异色、斜角是同类色，外侧自带空位列。10 株全部都能参与判定，单配偶 1:1 配对，是满铺情况下的理论上限。',
+    cols:4, rows:5,
+    cells:[
+      ['', 'A','B',''], ['', 'B','A',''], ['', 'A','B',''], ['', 'B','A',''], ['', 'A','B','']
+    ],
+    plants:10, max:5, use:'100%'
+  },
+  cross: {
+    name:'十字式（4 株 A 围 1 株 B）',
+    desc:'A 的周围都有 B，但唯一的 B 当天只能配对一次，锁定后其余 A 当天全都配不了。适合手里只有 1 株 B 时过渡使用。',
+    cols:3, rows:3,
+    cells:[
+      ['A','','A'], ['','B',''], ['A','','A']
+    ],
+    plants:5, max:1, use:'100%（但最多成 1 对）'
+  }
+};
+const layoutGrid = document.getElementById('layoutGrid');
+const CELL_PIC = {A:'assets/flowers/月季/粉月季.webp', B:'assets/flowers/月季/蓝月季.webp'};
+function renderLayout(key){
+  const L = LAYOUTS[key];
+  layoutGrid.style.gridTemplateColumns = `repeat(${L.cols}, 40px)`;
+  layoutGrid.innerHTML = L.cells.flat().map(c => {
+    const cls = c === 'A' ? 'a' : c === 'B' ? 'b' : 'blank';
+    const inner = c ? `<img src="${CELL_PIC[c]}" alt="${c} 色" loading="lazy">` : '';
+    return `<div class="cell ${cls}">${inner}</div>`;
+  }).join('');
+  document.getElementById('layoutName').textContent = L.name;
+  document.getElementById('layoutDesc').textContent = L.desc;
+  document.getElementById('mPlants').textContent = L.plants;
+  document.getElementById('mMax').textContent = L.max;
+  document.getElementById('mUse').textContent = L.use;
+  document.querySelectorAll('.lbtn').forEach(b => {
+    const on = b.dataset.layout === key;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on);
+  });
+}
+document.querySelectorAll('.lbtn').forEach(b => {
+  b.addEventListener('click', () => renderLayout(b.dataset.layout));
+});
+renderLayout('chess');
+</script>
+</body>
+</html>
