@@ -166,10 +166,20 @@ section{margin-top:34px;}
 .count-line b{color:var(--gold);font-family:var(--art);font-weight:400;font-size:14px;}
 
 .series-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+/* 左侧花系快速查询（桌面显示，sticky 跟随） */
+.lib-layout{display:block;}
+.quick-nav{display:none;}
+.qn-title{font-family:var(--art);font-weight:400;font-size:12.5px;color:var(--gold);letter-spacing:.1em;text-align:center;margin:0 0 6px;}
+.qn-list{display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 150px);overflow-y:auto;scrollbar-width:thin;}
+.qn-btn{display:flex;align-items:center;gap:6px;width:100%;padding:5px 6px;border:0;background:transparent;border-radius:9px;font:inherit;font-size:12px;color:var(--ink-2);cursor:pointer;text-align:left;white-space:nowrap;transition:background .18s,color .18s;}
+.qn-btn img{width:22px;height:22px;object-fit:contain;flex:none;display:block;}
+.qn-btn:hover{background:#FBF1DE;color:var(--ink);}
+.qn-btn.active{background:#FBF0D8;color:var(--ink);font-weight:700;}
+.qn-btn.is-off{opacity:.36;}
 .series-card{
   background:linear-gradient(180deg,var(--cream-1),var(--cream-2));
   border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;
-  display:flex;flex-direction:column;gap:12px;
+  display:flex;flex-direction:column;gap:12px;scroll-margin-top:88px;
   transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 .series-card:hover{transform:translateY(-2px);box-shadow:0 14px 26px -18px rgba(126,86,32,.35);border-color:#EFD7AC;}
@@ -217,16 +227,16 @@ section{margin-top:34px;}
 .mm-lines{position:absolute;inset:0;overflow:visible;pointer-events:none;}
 .mm-lines path{fill:none;stroke:#8C7258;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;opacity:.78;}
 .mm-node{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;}
-.mm-circle{position:relative;width:68px;height:68px;flex:none;border-radius:50%;background:rgba(255,255,255,.7);border:1.5px solid #EADFC9;display:grid;place-items:center;}
-.mm-circle img{width:58px;height:58px;object-fit:contain;display:block;}
-.mm-circle i{width:24px;height:24px;border-radius:50%;border:1px solid rgba(59,46,33,.12);}
-.mm-node.res .mm-circle{width:78px;height:78px;background:#fff;border-width:2px;box-shadow:0 2px 0 rgba(184,115,51,.10);}
-.mm-node.res .mm-circle img{width:66px;height:66px;}
+.mm-circle{position:relative;width:60px;height:60px;flex:none;border-radius:50%;background:rgba(255,255,255,.7);border:1.5px solid #EADFC9;display:grid;place-items:center;}
+.mm-circle img{width:50px;height:50px;object-fit:contain;display:block;}
+.mm-circle i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(59,46,33,.12);}
+.mm-node.res .mm-circle{width:70px;height:70px;background:#fff;border-width:2px;box-shadow:0 2px 0 rgba(184,115,51,.10);}
+.mm-node.res .mm-circle img{width:60px;height:60px;}
 .mm-node.tier-blue .mm-circle{border-color:#C9D9FA;}
 .mm-node.tier-purple .mm-circle{border-color:#DFC9F3;}
 .mm-node.tier-gold .mm-circle{border-color:#F0D68A;background:#FFFCF1;}
 .mm-circle .tier-tag{top:-6px;right:-10px;box-shadow:0 0 0 2px #fffdf8;}
-.mm-name{margin-top:5px;font-size:12.5px;line-height:1.2;color:var(--ink-2);white-space:nowrap;}
+.mm-name{margin-top:4px;font-size:11.5px;line-height:1.2;color:var(--ink-2);white-space:nowrap;}
 .mm-node.res .mm-name{font-weight:700;color:var(--ink);}
 .formula{
   display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:9px 10px;border-radius:14px;
@@ -300,7 +310,9 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px dotted #D9B27E
 /* ===== 响应式 ===== */
 /* 桌面（>960）：一条配方铺满整行——三个等宽花片 + 中间的 + / →，右侧不留大片空白；花片放大 */
 @media (min-width:961px){
-  .series-grid{grid-template-columns:1fr;}
+  .lib-layout{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:start;}
+  .quick-nav{display:block;position:sticky;top:82px;background:rgba(255,253,248,.88);border:1px solid #F0E2CA;border-radius:16px;padding:10px 7px 8px;box-shadow:0 8px 18px -16px rgba(126,86,32,.35);}
+  .series-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
   .mindmap{display:block;}
   .has-mm > .recipes{display:none;}
   .formula{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:11px 12px;}
@@ -311,6 +323,10 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px dotted #D9B27E
   .chip.res i{width:20px;height:20px;margin:17px 0;}
   .chip .chip-c{font-size:12.5px;}
   .chip .chip-s{font-size:11px;}
+}
+/* 961~1100 两列太挤，退回单列让导图保持原尺寸 */
+@media (min-width:961px) and (max-width:1100px){
+  .series-grid{grid-template-columns:1fr;}
 }
 /* 平板 / 手机（≤960）：配方按内容排、随宽度自然折在 → 前；工具条改纵向两行，花片保持基础尺寸 */
 @media (max-width:960px){
@@ -385,7 +401,13 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px dotted #D9B27E
       </label>
     </div>
     <p class="count-line" id="countLine"></p>
-    <div class="series-grid" id="seriesGrid"></div>
+    <div class="lib-layout">
+      <aside class="quick-nav" aria-label="花系快速查询">
+        <div class="qn-title">快速查询</div>
+        <div class="qn-list" id="quickNav"></div>
+      </aside>
+      <div class="series-grid" id="seriesGrid"></div>
+    </div>
   </section>
 
   <!-- ===== 三要素 ===== -->
@@ -728,7 +750,7 @@ function mindmapHTML(s){
     for(let i = 1; i < list.length; i++) if(list[i].row < list[i-1].row + 1) list[i].row = list[i-1].row + 1;
   });
 
-  const COL = 124, ROW = 120, PADX = 8, PADY = 6, NH = 104, RN = 34, RR = 39;
+  const COL = 104, ROW = 112, PADX = 8, PADY = 6, NH = 96, RN = 30, RR = 34;
   let maxD = 0, maxRow = 0;
   nodes.forEach(n => { maxD = Math.max(maxD, n.d); maxRow = Math.max(maxRow, n.row); });
   maxRow = Math.ceil(maxRow);
@@ -752,14 +774,14 @@ function mindmapHTML(s){
     const tag = n.isRes && n.tier ? `<span class="tier-tag ${n.tier}">${TIER[n.tier]}</span>` : '';
     return `<div class="mm-node${n.isRes ? ' res tier-' + n.tier : ''}" style="left:${PADX + n.d * COL}px;top:${top(n.row)}px;width:${COL}px;height:${NH}px"><span class="mm-circle">${body}${tag}</span><span class="mm-name">${fullName(s.name, n.c)}</span></div>`;
   }).join('');
-  return `<div class="mindmap" role="img" aria-label="${s.name}杂交配方思维导图"><div class="mindmap-in" style="width:${W}px;height:${H}px"><svg class="mm-lines" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${paths.map(p => `<path d="${p}"/>`).join('')}</svg>${nodeHTML}</div></div>`;
+  return `<div class="mindmap" role="img" aria-label="${s.name}杂交配方思维导图"><div class="mindmap-in" data-w="${W}" style="width:${W}px;height:${H}px"><svg class="mm-lines" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${paths.map(p => `<path d="${p}"/>`).join('')}</svg>${nodeHTML}</div></div>`;
 }
 function cardHTML(s){
   const baseHTML = s.base.map(c => chip(c, '', s.name)).join('');
   const recHTML = s.recipes.length
     ? s.recipes.map(rc => recipeHTML(rc, s.name)).join('')
     : `<p class="s-note" style="padding:8px 2px;">该花系有 3 种杂交色：浅紫（蓝）、朝颜（蓝）、浅蓝（紫），配方组合待确认。</p>`;
-  return `<article class="series-card${s.recipes.length ? ' has-mm' : ''}">
+  return `<article class="series-card${s.recipes.length ? ' has-mm' : ''}" id="series-${s.name}" data-series="${s.name}">
     <div class="s-head">
       <div class="s-icon"><img src="${s.icon}" alt="${s.name}" loading="lazy"></div>
       <div>
@@ -781,11 +803,70 @@ function matches(s){
     ...s.recipes.flatMap(r => [r.a, r.b, r.r, fullName(s.name, r.a), fullName(s.name, r.b), fullName(s.name, r.r)])].join(' ').toLowerCase();
   return hay.includes(q);
 }
+const qnEl = document.getElementById('quickNav');
+/* 列宽小于导图原始宽度时整体等比缩小，避免两列卡片里出现横向滚动 */
+function fitMindmaps(){
+  document.querySelectorAll('.mindmap').forEach(m => {
+    const inner = m.firstElementChild; if(!inner) return;
+    const W = +inner.dataset.w || inner.offsetWidth;
+    inner.style.zoom = '';
+    const avail = m.clientWidth - 8;
+    if(!avail) return;
+    const z = Math.min(1, avail / W);
+    if(z < 0.995) inner.style.zoom = z.toFixed(3);
+  });
+}
+function buildQuickNav(shown){
+  if(!qnEl) return;
+  qnEl.innerHTML = SERIES.map(s => {
+    const on = shown.some(x => x.name === s.name);
+    return `<button class="qn-btn${on ? '' : ' is-off'}" type="button" data-name="${s.name}" title="${s.name}"><img src="${s.icon}" alt="" loading="lazy">${s.name}</button>`;
+  }).join('');
+}
+function setQnActive(name){
+  if(!qnEl) return;
+  qnEl.querySelectorAll('.qn-btn').forEach(b => b.classList.toggle('active', b.dataset.name === name));
+}
+if(qnEl){
+  qnEl.addEventListener('click', e => {
+    const btn = e.target.closest('.qn-btn'); if(!btn) return;
+    const name = btn.dataset.name;
+    let card = document.getElementById('series-' + name);
+    if(!card){ // 被筛选/搜索过滤掉了：先复位再定位
+      state.group = 'all'; state.q = '';
+      const inp = document.getElementById('search'); if(inp) inp.value = '';
+      buildFilters(); render();
+      card = document.getElementById('series-' + name);
+    }
+    if(card){
+      setQnActive(name);
+      const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+      card.scrollIntoView({behavior: rm ? 'auto' : 'smooth', block: 'start'});
+    }
+  });
+  let qnTick = false;
+  window.addEventListener('scroll', () => {
+    if(qnTick || !qnEl.offsetParent) return;
+    qnTick = true;
+    requestAnimationFrame(() => {
+      qnTick = false;
+      const cards = document.querySelectorAll('.series-card');
+      let cur = null;
+      cards.forEach(c => { if(c.getBoundingClientRect().top <= 150) cur = c.dataset.series; });
+      if(!cur && cards.length) cur = cards[0].dataset.series;
+      if(cur) setQnActive(cur);
+    });
+  }, {passive: true});
+  let rzTick;
+  window.addEventListener('resize', () => { clearTimeout(rzTick); rzTick = setTimeout(fitMindmaps, 120); });
+}
 function render(){
   const list = SERIES.filter(matches);
   gridEl.innerHTML = list.length ? list.map(cardHTML).join('') : `<div class="empty-msg">没有找到匹配的花系或花色，换个关键词试试～</div>`;
   const colorSum = list.reduce((n, s) => n + s.count, 0);
   countLine.innerHTML = `当前显示 <b>${list.length}</b> / 14 花系 · <b>${colorSum}</b> 种花色`;
+  buildQuickNav(list);
+  fitMindmaps();
 }
 function buildFilters(){
   filtersEl.innerHTML = GROUPS.map(g =>
