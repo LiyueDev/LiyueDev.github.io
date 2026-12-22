@@ -21,11 +21,7 @@
   tick();
   setInterval(tick, 20000);
 
-  /* ── 入场 ── */
-  const io = new IntersectionObserver((es) => {
-    es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  /* ── 入场：已移到 index.html 内联脚本（不依赖本文件加载），这里不再重复观察 ── */
 
   /* ── 作品实时预览：进入视口才挂载，离开即卸载 ── */
   const previews = [...document.querySelectorAll('.preview[data-src]')];

@@ -559,6 +559,19 @@
   </div>
 </footer>
 
+<script>
+/* 入场 reveal 内联启动：不依赖外部 home.js 何时加载完，避免脚本慢/卡住时整页停在 opacity:0 */
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+  els.forEach(function (el) { io.observe(el); });
+  /* 兜底：1.2s 内没被观察到的也直接显示 */
+  setTimeout(function () { els.forEach(function (el) { el.classList.add('in'); }); }, 1200);
+})();
+</script>
 <script src="assets/js/home.js" defer></script>
 <script src="assets/js/liquid.js" defer></script>
 
