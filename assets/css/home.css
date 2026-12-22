@@ -314,6 +314,23 @@ h3{font-size:1.62rem;line-height:1.25;font-weight:700;letter-spacing:-.032em}
 .card:hover .open svg{transform:translate(3px,-3px)}
 
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+
+/* 作品区底部的小实验入口（MBTI 测试） */
+.mini{
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+  margin-top:22px;padding:24px 30px;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-1);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .35s var(--ease);
+}
+.mini:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:var(--line-2)}
+.mini-kicker{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;color:var(--blue-deep);text-transform:uppercase;flex:none}
+.mini-body{display:flex;flex-direction:column;gap:4px;flex:1;min-width:220px}
+.mini-title{font-size:1.05rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.mini-desc{font-size:.8rem;line-height:1.8;color:var(--ink-2);max-width:52ch}
+.mini-go{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.06em;color:var(--blue-deep);white-space:nowrap}
+.mini-go svg{width:14px;height:14px;transition:transform .35s var(--ease)}
+.mini:hover .mini-go svg{transform:translate(3px,-3px)}
+@media (max-width:560px){ .mini{padding:20px 20px;gap:10px 16px} }
 .card--small{display:flex;flex-direction:column}
 .preview--sm{aspect-ratio:4/3;border-right:0;border-bottom:1px solid var(--line)}
 .info--sm{padding:26px 28px 26px;gap:11px;flex:1}

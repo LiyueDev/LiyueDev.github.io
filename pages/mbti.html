@@ -32,14 +32,52 @@
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
-  .top{max-width:1080px;margin:0 auto;padding:22px 24px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .back{
-    display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);
-    padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);
-    transition:color .2s,border-color .2s,background .2s;
+  /* ── 顶部导航：与首页 nav 一致 ── */
+  body{padding-top:78px}
+  .mnav{
+    position:fixed;inset:0 0 auto 0;z-index:90;
+    height:78px;display:flex;align-items:center;justify-content:space-between;gap:28px;
+    padding-inline:clamp(20px,4.2vw,60px);
+    transition:height .45s var(--ease),background .45s var(--ease),border-color .45s var(--ease),backdrop-filter .45s;
+    border-bottom:1px solid transparent;
   }
-  .back:hover{color:var(--blue-deep);border-color:#cddcff;background:#fff}
-  .tag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
+  .mnav.on{
+    height:64px;background:rgba(248,250,254,.74);
+    backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);
+    border-bottom-color:#D8E3F5;
+  }
+  .mbrand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+  .mbrand img{height:30px;width:auto;transition:height .45s var(--ease)}
+  .mnav.on .mbrand img{height:26px}
+  .mwho{display:flex;flex-direction:column;gap:2px;line-height:1.1;padding-left:12px;border-left:1px solid #D8E3F5}
+  .mbrand b{font-size:.82rem;font-weight:600;letter-spacing:-.01em;color:#161C28}
+  .mwho i{font-style:normal;font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:#9AA3B2}
+  .mgh{
+    display:grid;place-items:center;width:32px;height:32px;border-radius:50%;
+    color:#8A919F;border:1px solid transparent;
+    transition:color .24s var(--ease),background .24s var(--ease),border-color .24s var(--ease),box-shadow .24s var(--ease);
+  }
+  .mgh svg{width:16px;height:16px}
+  .mgh:hover,.mgh:focus-visible{color:#2359D6;background:#fff;border-color:#D8E3F5;box-shadow:0 2px 8px -3px rgba(47,107,238,.14)}
+  .mlinks{display:flex;align-items:center;gap:30px}
+  .mlinks a{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding-block:6px;transition:color .24s var(--ease)}
+  .mlinks a b{font-weight:500;font-size:.8rem;letter-spacing:.02em;color:#5F6570;transition:color .24s var(--ease)}
+  .mlinks a i{font-style:normal;font-family:var(--mono);font-size:.57rem;letter-spacing:.06em;color:#9AA3B2;transition:color .24s var(--ease)}
+  .mlinks a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:#2F6BEE;transition:right .4s var(--ease)}
+  .mlinks a:hover b{color:#161C28}
+  .mlinks a:hover i{color:#2F6BEE}
+  .mlinks a:hover::after{right:0}
+  .mstatus{display:flex;align-items:center;gap:18px;flex-shrink:0}
+  .mpill{
+    display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:999px;
+    background:#fff;border:1px solid #D8E3F5;
+    font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#5F6570;white-space:nowrap;
+  }
+  .mdot{width:6px;height:6px;border-radius:50%;background:#2F6BEE;position:relative}
+  .mdot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(47,107,238,.45);animation:mpulse 2.6s var(--ease) infinite}
+  @keyframes mpulse{0%{transform:scale(.6);opacity:.9}70%{transform:scale(1.35);opacity:0}100%{opacity:0}}
+  .mclock{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:#8A919F;white-space:nowrap}
+  .mclock span{color:#9AA3B2;margin-left:5px}
 
   main{max-width:1080px;margin:0 auto;padding:28px 24px 72px}
   .screen{display:none;animation:rise .5s var(--ease) both}
@@ -146,8 +184,18 @@
   .ractions .cta{margin-top:0;padding:13px 26px;font-size:14px}
   .ractions .ghost{padding:12px 22px;font-size:13.5px}
 
+  @media (max-width:980px){
+    .mnav{height:66px}
+    .mlinks{display:none}
+    .mstatus .mclock{display:none}
+    body{padding-top:66px}
+  }
+  @media (max-width:560px){
+    .mbrand img{height:26px}
+    .mwho{border-left:0;padding-left:0}
+    .mwho i{display:none}
+  }
   @media (max-width:760px){
-    .top{padding:16px 16px 0}
     main{padding:18px 14px 48px}
     .hero{padding:34px 22px 30px;border-radius:22px}
     .hero::after{width:240px;height:240px;right:-80px;top:-80px}
@@ -169,13 +217,26 @@
 </head>
 <body>
 
-<div class="top">
-  <a class="back" href="../index.html">
-    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-    黎月作品集
+<nav class="mnav" id="nav" aria-label="主导航">
+  <a class="mbrand" href="../index.html" aria-label="黎月 · 回到首页">
+    <img src="../assets/img/avatar.png" alt="黎月的手写签名">
+    <span class="mwho"><b>黎月</b><i>Front-end &amp; Interface</i></span>
   </a>
-  <span class="tag">MBTI · 16 Types</span>
-</div>
+  <div class="mlinks">
+    <a href="../index.html#lylaunch"><b>轻启</b><i>LyLaunch</i></a>
+    <a href="../index.html#work"><b>作品</b><i>Vibe coding</i></a>
+    <a href="../index.html#skill"><b>开源</b><i>Open source</i></a>
+    <a href="../index.html#about"><b>关于</b><i>About</i></a>
+    <a href="../index.html#contact"><b>联系</b><i>Contact</i></a>
+  </div>
+  <div class="mstatus">
+    <a class="mgh" href="https://github.com/LiyueDev" target="_blank" rel="noopener" aria-label="GitHub：LiyueDev" title="github.com/LiyueDev">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <span class="mpill"><i class="mdot"></i>Open for work</span>
+    <span class="mclock" id="mClock">--:--<span>CST</span></span>
+  </div>
+</nav>
 
 <main>
   <!-- 首屏 -->
@@ -478,6 +539,20 @@
     var n = parseInt(e.key, 10);
     if(n >= 1 && n <= 5 && !locked){ pick(OPTS[n - 1].v); }
   });
+})();
+</script>
+<script>
+/* 顶部导航：滚动态 + 本地时钟（与首页一致） */
+(function(){
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ nav.classList.toggle('on', window.scrollY > 24); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+  var clock = document.getElementById('mClock');
+  var fmt = new Intl.DateTimeFormat('en-GB', {hour:'2-digit', minute:'2-digit', hour12:false, timeZone:'Asia/Shanghai'});
+  var tick = function(){ clock.innerHTML = fmt.format(new Date()) + '<span>CST</span>'; };
+  tick();
+  setInterval(tick, 20000);
 })();
 </script>
 </body>
