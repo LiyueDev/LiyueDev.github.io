@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MBTI 性格测试 · 黎月</title>
+<meta name="description" content="28 道题，约 5 分钟，测出你的 MBTI 四字母性格类型。">
+<link rel="icon" href="../assets/img/favicon.ico">
+<style>
+  :root{
+    --bg:#f6f8fc; --paper:#fff; --ink:#0f1624; --ink-2:#4b566b; --ink-3:#8a96aa;
+    --line:#e6ebf4; --line-2:#f0f3f9;
+    --blue:#2f6bff; --blue-deep:#1d4fe0; --blue-soft:#eef3ff;
+    --violet:#7b61ff; --green:#18a97a; --amber:#e8a23a; --rose:#e8618c;
+    --sh:0 24px 60px -32px rgba(28,54,110,.28), 0 8px 22px -14px rgba(28,54,110,.16);
+    --ease:cubic-bezier(.22,.7,.2,1);
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    background-image:
+      radial-gradient(900px 520px at 12% -8%, rgba(47,107,255,.10), transparent 60%),
+      radial-gradient(760px 480px at 96% 4%, rgba(123,97,255,.09), transparent 62%),
+      linear-gradient(rgba(20,40,90,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20,40,90,.035) 1px, transparent 1px);
+    background-size:auto,auto,44px 44px,44px 44px;
+    line-height:1.7;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+  .top{max-width:1080px;margin:0 auto;padding:22px 24px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .back{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);
+    padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);
+    transition:color .2s,border-color .2s,background .2s;
+  }
+  .back:hover{color:var(--blue-deep);border-color:#cddcff;background:#fff}
+  .tag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
+
+  main{max-width:1080px;margin:0 auto;padding:28px 24px 72px}
+  .screen{display:none;animation:rise .5s var(--ease) both}
+  .screen.on{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* ── 首屏 ── */
+  .hero{
+    background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh);backdrop-filter:blur(12px);
+    padding:56px 52px 48px;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-90px;top:-110px;width:360px;height:360px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, rgba(47,107,255,.16), rgba(123,97,255,.08) 55%, transparent 70%);pointer-events:none;
+  }
+  .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+  h1{font-size:clamp(34px,5.4vw,56px);line-height:1.12;letter-spacing:-.02em;margin-top:14px;font-weight:700}
+  h1 span{color:var(--blue)}
+  .lede{margin-top:18px;max-width:560px;color:var(--ink-2);font-size:15.5px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .meta span{
+    display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:var(--blue-soft);
+    color:var(--blue-deep);font-size:12.5px;font-weight:500;border:1px solid #dbe6ff;
+  }
+  .cta{
+    margin-top:34px;display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;
+    background:var(--ink);color:#fff;font-size:15px;font-weight:600;letter-spacing:.02em;
+    box-shadow:0 16px 30px -16px rgba(15,22,36,.55);transition:transform .22s var(--ease),box-shadow .22s,background .22s;
+  }
+  .cta:hover{transform:translateY(-2px);background:var(--blue);box-shadow:0 20px 34px -16px rgba(47,107,255,.55)}
+  .cta svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .hint{margin-top:18px;font-size:12px;color:var(--ink-3)}
+
+  /* ── 答题 ── */
+  .quiz{
+    background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh);backdrop-filter:blur(12px);
+    padding:40px 48px 36px;max-width:820px;margin:0 auto;
+  }
+  .qtop{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+  .qcount{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .qcount b{color:var(--ink);font-weight:600}
+  .bar{height:6px;border-radius:99px;background:#e9eef7;overflow:hidden;margin-bottom:34px}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width .45s var(--ease)}
+  .qtag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-3);margin-bottom:10px}
+  .qtext{font-size:clamp(20px,2.6vw,26px);line-height:1.5;font-weight:600;letter-spacing:-.01em;min-height:2.9em}
+  .opts{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+  .opt{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 18px;border-radius:16px;
+    background:#fff;border:1px solid var(--line);font-size:14.5px;color:var(--ink-2);
+    transition:border-color .18s,background .18s,color .18s,transform .18s var(--ease);
+  }
+  .opt .dot{width:18px;height:18px;border-radius:50%;border:1.5px solid #cfd8e6;flex:none;display:grid;place-items:center;transition:border-color .18s,background .18s}
+  .opt:hover{border-color:#bcd0ff;background:#fbfdff;color:var(--ink);transform:translateX(3px)}
+  .opt.sel{border-color:var(--blue);background:var(--blue-soft);color:var(--ink)}
+  .opt.sel .dot{border-color:var(--blue);background:var(--blue)}
+  .opt.sel .dot::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+  .qnav{display:flex;align-items:center;justify-content:space-between;margin-top:28px}
+  .ghost{
+    display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;font-size:13px;color:var(--ink-2);transition:border-color .2s,color .2s,opacity .2s;
+  }
+  .ghost:hover{border-color:#cddcff;color:var(--blue-deep)}
+  .ghost[disabled]{opacity:.35;pointer-events:none}
+  .tip{font-size:12px;color:var(--ink-3)}
+
+  /* ── 结果 ── */
+  .result{display:grid;gap:16px}
+  .rcard{
+    background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh);
+    padding:42px 46px 38px;position:relative;overflow:hidden;
+  }
+  .rcard::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:5px;
+    background:linear-gradient(90deg,var(--blue),var(--violet),var(--rose));
+  }
+  .rhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .rcode{font-size:clamp(52px,9vw,86px);font-weight:800;letter-spacing:.04em;line-height:1;color:var(--ink)}
+  .rcode span{color:var(--blue)}
+  .rname{font-size:clamp(22px,3.4vw,30px);font-weight:700;margin-top:12px}
+  .rline{color:var(--ink-2);font-size:15px;margin-top:8px;max-width:520px}
+  .rstamp{
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-3);text-align:right;line-height:2;
+  }
+  .bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+  .dim{padding:16px 18px;border-radius:18px;background:#fbfcff;border:1px solid var(--line-2)}
+  .dim .lab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;color:var(--ink-3)}
+  .dim .lab b{font-size:21px;font-weight:700;color:var(--ink)}
+  .dim .lab b.off{color:var(--ink-3);font-weight:500;font-size:17px}
+  .track{height:8px;border-radius:99px;background:#e8edf6;margin:10px 0 7px;position:relative;overflow:hidden}
+  .track i{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#9db9ff,var(--blue));transition:width .7s var(--ease)}
+  .track i.l{left:0}
+  .track i.r{right:0;background:linear-gradient(90deg,var(--violet),#c7b8ff)}
+  .dim .sub{font-size:11.5px;color:var(--ink-3)}
+
+  .rbody{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+  .block{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:22px;padding:26px 28px}
+  .block h3{font-size:13px;letter-spacing:.1em;color:var(--ink-3);font-weight:600;margin-bottom:12px;font-family:var(--mono);text-transform:uppercase}
+  .block p{color:var(--ink-2);font-size:14.5px}
+  .block p + p{margin-top:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .chips span{padding:6px 13px;border-radius:999px;background:var(--blue-soft);color:var(--blue-deep);font-size:12.5px;border:1px solid #dbe6ff}
+  .chips.alt span{background:#f5f2ff;color:#5a44d6;border-color:#e4ddff}
+  .ractions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding-top:8px}
+  .ractions .cta{margin-top:0;padding:13px 26px;font-size:14px}
+  .ractions .ghost{padding:12px 22px;font-size:13.5px}
+
+  @media (max-width:760px){
+    .top{padding:16px 16px 0}
+    main{padding:18px 14px 48px}
+    .hero{padding:34px 22px 30px;border-radius:22px}
+    .hero::after{width:240px;height:240px;right:-80px;top:-80px}
+    .quiz{padding:26px 18px 22px;border-radius:22px}
+    .qtext{min-height:3.6em}
+    .opt{padding:14px 14px;font-size:14px}
+    .rcard{padding:28px 20px 24px;border-radius:22px}
+    .rstamp{text-align:left}
+    .bars{grid-template-columns:1fr;gap:10px}
+    .rbody{grid-template-columns:1fr}
+    .block{padding:20px 18px;border-radius:18px}
+    .ractions{flex-direction:column-stretch}
+    .ractions .cta,.ractions .ghost{justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="back" href="../index.html">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    黎月作品集
+  </a>
+  <span class="tag">MBTI · 16 Types</span>
+</div>
+
+<main>
+  <!-- 首屏 -->
+  <section class="screen on" id="s-intro">
+    <div class="hero">
+      <div class="kicker">Personality Test</div>
+      <h1>你是哪一种<br><span>MBTI</span> 性格？</h1>
+      <p class="lede">28 道日常情境题，没有对错，凭第一反应选就好。做完会得到你的四字母类型、四个维度的倾向比例，以及一份简单的性格说明。</p>
+      <div class="meta">
+        <span>28 道题</span>
+        <span>约 5 分钟</span>
+        <span>四维度 · 16 型</span>
+      </div>
+      <button class="cta" id="startBtn" type="button">
+        开始测试
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="hint">结果仅供自我了解与娱乐参考，不构成任何专业心理评估。</p>
+    </div>
+  </section>
+
+  <!-- 答题 -->
+  <section class="screen" id="s-quiz" aria-live="polite">
+    <div class="quiz">
+      <div class="qtop">
+        <span class="qcount">第 <b id="qNow">1</b> / 28 题</span>
+        <span class="qcount" id="qPct">0%</span>
+      </div>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="qtag" id="qTag">Q01</div>
+      <h2 class="qtext" id="qText"></h2>
+      <div class="opts" id="opts" role="group" aria-label="选项"></div>
+      <div class="qnav">
+        <button class="ghost" id="prevBtn" type="button">← 上一题</button>
+        <span class="tip">选完自动进入下一题</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结果 -->
+  <section class="screen" id="s-result">
+    <div class="result">
+      <div class="rcard">
+        <div class="rhead">
+          <div>
+            <div class="rcode" id="rCode"></div>
+            <div class="rname" id="rName"></div>
+            <p class="rline" id="rLine"></p>
+          </div>
+          <div class="rstamp">MYERS-BRIGGS<br>TYPE INDICATOR</div>
+        </div>
+        <div class="bars" id="rBars"></div>
+      </div>
+      <div class="rbody">
+        <div class="block">
+          <h3>关于这种类型</h3>
+          <div id="rDesc"></div>
+        </div>
+        <div>
+          <div class="block" style="margin-bottom:16px">
+            <h3>常见特质</h3>
+            <div class="chips" id="rStrengths"></div>
+          </div>
+          <div class="block">
+            <h3>可能适合的方向</h3>
+            <div class="chips alt" id="rRoles"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ractions">
+        <button class="cta" id="againBtn" type="button">再测一次</button>
+        <button class="ghost" id="copyBtn" type="button">复制结果</button>
+        <a class="ghost" href="../index.html">← 回作品集</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 题库：每个维度 7 题，dir=+1 同意偏第一字母，-1 同意偏第二字母 ── */
+  var Q = [
+    {d:'EI', dir: 1, t:'在一群不太熟的人里，你能很快找到话题、主动搭话。'},
+    {d:'SN', dir: 1, t:'你更相信亲身经历和具体事实，而不是直觉或预感。'},
+    {d:'TF', dir: 1, t:'朋友向你倾诉烦恼时，你第一反应是帮他分析问题、给出解决办法。'},
+    {d:'JP', dir: 1, t:'出门前你习惯把行程、时间和路线都安排清楚。'},
+    {d:'EI', dir:-1, t:'忙完一周后，你更想独处充电，而不是约朋友出门聚会。'},
+    {d:'SN', dir:-1, t:'你常常会把眼前的东西和别的事物联系起来，注意到别人没看到的可能性。'},
+    {d:'TF', dir:-1, t:'做决定时，你会很在意会不会让别人受伤或难堪。'},
+    {d:'JP', dir:-1, t:'你更享受「看情况再说」的随性，计划太死会让人觉得没劲。'},
+    {d:'EI', dir: 1, t:'需要把一件事想清楚时，你更习惯边说边想，和别人讨论着理顺思路。'},
+    {d:'SN', dir: 1, t:'做事时你更关注「现在能操作的具体步骤」，而不是「未来可能变成什么样」。'},
+    {d:'TF', dir: 1, t:'争论时你更在意哪一方的逻辑站得住，而不是气氛是否融洽。'},
+    {d:'JP', dir: 1, t:'待办事项没完成时，你会一直惦记着，直到把它们一个个划掉。'},
+    {d:'EI', dir:-1, t:'长时间和很多人待在一起之后，你会明显感到精力被掏空。'},
+    {d:'SN', dir:-1, t:'你经常在脑子里走神，想象各种还没发生的情景。'},
+    {d:'TF', dir:-1, t:'你很容易被电影、故事或别人的经历打动。'},
+    {d:'JP', dir:-1, t:'你常常拖到截止日期临近，才开始全力以赴。'},
+    {d:'EI', dir: 1, t:'到了新环境，你通常是先主动认识别人、打开场面的那个人。'},
+    {d:'SN', dir: 1, t:'你更喜欢清楚、直接、按部就班的说明，而不是比喻和暗示。'},
+    {d:'TF', dir: 1, t:'给反馈时你更倾向于直接指出问题，哪怕对方一时不太舒服。'},
+    {d:'JP', dir: 1, t:'你的桌面、房间或文件夹有自己固定的归类，东西不太会随手乱放。'},
+    {d:'EI', dir:-1, t:'你更愿意通过文字慢慢表达，而不是当场即兴发言。'},
+    {d:'SN', dir:-1, t:'比起照着说明书做，你更喜欢自己摸索一条新路子。'},
+    {d:'TF', dir:-1, t:'团队里出现分歧时，你常常是那个照顾每个人感受、先安抚情绪的人。'},
+    {d:'JP', dir:-1, t:'临时变动对你来说更像一种新鲜刺激，而不是困扰。'},
+    {d:'EI', dir: 1, t:'周末没有安排时，你更倾向于找人一起做点什么，而不是自己待着。'},
+    {d:'SN', dir: 1, t:'你能很快注意到身边细节的变化，比如东西挪了位置、有人换了发型。'},
+    {d:'TF', dir: 1, t:'你通常能冷静抽离地看待事情，不太容易被情绪带着走。'},
+    {d:'JP', dir: 1, t:'你更喜欢提前把事情做完，给自己留出缓冲时间。'}
+  ];
+  var OPTS = [
+    {v: 2, label:'非常符合'},
+    {v: 1, label:'比较符合'},
+    {v: 0, label:'说不清楚'},
+    {v:-1, label:'不太符合'},
+    {v:-2, label:'完全不符合'}
+  ];
+
+  /* ── 16 型资料 ── */
+  var TYPES = {
+    INTJ:{name:'建筑师', line:'独立、有远见的战略家，习惯先在脑子里把整盘棋推演一遍。',
+      desc:['你更相信逻辑与长期规划，喜欢把复杂问题拆到本质，再安静地按自己的节奏推进。独立空间对你很重要，你不太喜欢没有意义的寒暄。','你对「事情最终应该变成什么样」有清晰直觉，也愿意为了那个目标忍受一段不热闹的过程。偶尔让别人更早看到你的想法，会让你少走很多弯路。'],
+      s:['独立','有远见','讲逻辑'], r:['产品/系统设计','策略与研究','技术架构']},
+    INTP:{name:'逻辑学家', line:'好奇、爱琢磨的思想家，对「为什么」的兴趣大于「怎么做」。',
+      desc:['你享受拆解概念、推演规律的过程，脑子里常年开着很多个标签页。你不太受权威和惯例束缚，更愿意自己验证一遍。','你的洞察力很强，但把想法落地成计划的时候容易卡住。给灵感加一个很小的截止日期，往往比再多想三天都管用。'],
+      s:['好奇心强','客观冷静','善于分析'], r:['研究/学术','开发与算法','科普与写作']},
+    ENTJ:{name:'指挥官', line:'果断、有掌控力的组织者，天生擅长把目标变成路线图。',
+      desc:['你目标感强，愿意做决定也敢担责任，习惯把混乱的局面理顺成一个可执行的计划。效率低下的流程会让你坐不住。','你的推进力很容易带动一群人，但你的直接有时会让人紧张。多留半步听别人的顾虑，你的队伍会更愿意跟上你。'],
+      s:['果断','目标感强','会带团队'], r:['管理与创业','项目推进','商业策略']},
+    ENTP:{name:'辩论家', line:'脑洞大、反应快的创意玩家，享受观点碰撞带来的火花。',
+      desc:['你思维跳跃，喜欢挑战既定结论，能在很短时间里想出很多种可能。新鲜感是你的燃料，重复的日常最容易让你无聊。','你擅长开头和破局，收尾却常常交给别人。挑一件事坚持做完，你的点子才会真正变成作品。'],
+      s:['富有创意','能言善辩','适应力强'], r:['市场与增长','创意策划','创业合伙人']},
+    INFJ:{name:'提倡者', line:'温和而坚定的理想主义者，安静地在意着人和长远的事。',
+      desc:['你敏感细腻，能很快察觉别人没有说出口的情绪；同时你也有自己很坚持的价值排序，不容易被外面的声音带偏。','你常常为了照顾别人而消耗自己。把你的洞察说出来、把边界讲清楚，关心才能走得更久。'],
+      s:['共情力强','有洞察力','有原则'], r:['咨询与陪伴','内容创作','公益与教育']},
+    INFP:{name:'调停者', line:'温柔、真诚的幻想家，内心有一片很在意的东西。',
+      desc:['你看重真实和意义，做事情更在意「这符不符合我心里认同的东西」。你不太喜欢冲突，但底线一旦被触碰会非常倔强。','你的感受力和想象力是宝贵的创作来源，只是别让「还没准备好」一直拦着你开始。先做出一个粗糙版本，再慢慢修。'],
+      s:['真诚','想象力丰富','重视意义'], r:['写作与插画','设计/艺术','助人行业']},
+    ENFJ:{name:'主人公', line:'热情、有感染力的鼓舞者，总能看见别人身上更好的那一面。',
+      desc:['你天然在意身边的人，很会照顾气氛，也擅长把大家凝聚到同一件事上。你说话有温度，让人愿意信任你。','你容易把别人的期待背在自己身上，累的时候别忘了问一句：我自己想要什么？'],
+      s:['有感染力','会照顾人','能凝聚团队'], r:['教育/培训','组织与运营','品牌与公关']},
+    ENFP:{name:'竞选者', line:'热烈、自由的可能性收集者，永远被新鲜的人和事点亮。',
+      desc:['你情绪饱满、共情力强，很容易和别人熟络起来，也总能在平常的日子里发现好玩的角度。你讨厌被条条框框框住。','你的热情来得快去得也快，学会把喜欢的事拆小步、留个记录，就不容易半途被下一个新鲜事带走。'],
+      s:['热情','富有想象力','亲和力强'], r:['内容/社媒','活动策划','创意与产品']},
+    ISTJ:{name:'物流师', line:'可靠、讲条理的实干派，答应的事一定会做到。',
+      desc:['你重视规则、秩序和确定性，做事细致有条理，是团队里让人放心的那块压舱石。你不喜欢浮夸，更相信实打实的结果。','你对变化的适应会慢一点，但其实你的经验同样能帮你稳稳接住新情况。偶尔允许自己试错，没那么糟。'],
+      s:['靠谱','细致严谨','责任感强'], r:['财务/法务','工程与运维','行政管理']},
+    ISFJ:{name:'守卫者', line:'体贴、细心的守护者，习惯用行动默默把身边人照顾好。',
+      desc:['你记得别人的喜好和习惯，做事周到，不爱出风头，但往往是那个把细节兜住的人。稳定和谐的环境让你最舒服。','你不擅长拒绝，容易把委屈咽回去。练习直接说出自己的需要，真正在意你的人会乐意回应。'],
+      s:['体贴入微','踏实可靠','有耐心'], r:['教育/医护','客户服务','行政与支持']},
+    ESTJ:{name:'总经理', line:'务实、有条理的管理者，擅长把一团乱麻变成清晰的分工。',
+      desc:['你重视效率和结果，喜欢规则清楚、权责明确的做事方式。交给你的事，你会盯到落地为止。','你直来直去，效率很高，但有时会忽略别人消化信息的速度。把「为什么」多解释一句，配合会更顺。'],
+      s:['执行力强','有条理','有担当'], r:['运营与管理','项目管理','销售管理']},
+    ESFJ:{name:'执政官', line:'热心、周到的主人，很在意圈子里的每个人是否都自在。',
+      desc:['你擅长照顾场面，组织聚会、协调关系都很拿手。别人对你的认可和感谢，是你很重要的动力来源。','你很容易为了迎合大家而委屈自己，也容易在意别人的评价。把注意力匀一点给自己，你会松弛很多。'],
+      s:['热心周到','善于协调','组织力强'], r:['活动/社群','人力资源','服务与教育']},
+    ISTP:{name:'鉴赏家', line:'冷静、动手能力强的探索者，喜欢用最直接的方式解决问题。',
+      desc:['你话不多，但遇到实际问题很能沉下去琢磨，拆开看看、试一遍，往往比讨论半天更有效。你享受独立和自由，不喜欢被管得太细。','你习惯把情绪放在心里，有时会显得疏离。适当表达一点在意，会让亲近的人更安心。'],
+      s:['冷静务实','动手能力强','独立'], r:['工程/机械','运维与安全','手艺与制作']},
+    ISFP:{name:'探险家', line:'安静、有审美的感受派，用行动而非言语表达温柔。',
+      desc:['你对色彩、氛围、细节很敏锐，喜欢按自己的节奏生活，不争不抢但很有自己的品味。当下真实的感受对你来说比宏大计划更重要。','你不太喜欢冲突，容易退缩和憋着。碰到不舒服的事，早一点开口，比忍到最后再爆发要好得多。'],
+      s:['审美好','温和随性','活在当下'], r:['设计/摄影','手作与艺术','生活方式内容']},
+    ESTP:{name:'企业家', line:'行动力十足的现场派，反应快、敢下注，享受把事情当场搞定。',
+      desc:['你精力充沛、对机会敏感，比起反复开会更愿意直接去试。你擅长在变化和压力里临场发挥，也很有带动气氛的本事。','你容易高估自己的时间，也容易忽略长期账。把大目标拆成几个可见的小节点，你的爆发力才不会被浪费。'],
+      s:['行动力强','应变快','有魄力'], r:['销售/商务','创业与投资','现场运营']},
+    ESFP:{name:'表演者', line:'明亮、真诚的气氛制造者，走到哪里都容易把快乐带过去。',
+      desc:['你热情外向，对人和生活本身充满兴趣，擅长在当下把气氛带起来。你不喜欢沉重和说教，更愿意用亲身感受去理解世界。','你容易一时兴起花掉太多时间或钱，也容易回避不愉快的事。给未来留一点计划，并不会让当下变得无趣。'],
+      s:['热情开朗','有舞台感','重体验'], r:['演艺/主持','市场与活动','体验式服务']}
+  };
+
+  /* ── 元素 ── */
+  var $ = function(id){ return document.getElementById(id); };
+  var screens = {intro:$('s-intro'), quiz:$('s-quiz'), result:$('s-result')};
+  var answers = new Array(Q.length).fill(null);
+  var cur = 0, locked = false;
+
+  function show(name){
+    Object.keys(screens).forEach(function(k){ screens[k].classList.toggle('on', k === name); });
+    window.scrollTo({top:0, behavior:'auto'});
+  }
+
+  function renderQ(){
+    var q = Q[cur];
+    $('qNow').textContent = cur + 1;
+    var pct = Math.round((cur) / Q.length * 100);
+    $('qPct').textContent = pct + '%';
+    $('barFill').style.width = pct + '%';
+    $('qTag').textContent = 'Q' + (cur + 1 < 10 ? '0' : '') + (cur + 1);
+    $('qText').textContent = q.t;
+    $('prevBtn').disabled = cur === 0;
+    var wrap = $('opts');
+    wrap.innerHTML = '';
+    OPTS.forEach(function(o){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt' + (answers[cur] === o.v ? ' sel' : '');
+      b.innerHTML = '<span class="dot"></span><span>' + o.label + '</span>';
+      b.addEventListener('click', function(){ pick(o.v); });
+      wrap.appendChild(b);
+    });
+  }
+
+  function pick(v){
+    if(locked) return;
+    answers[cur] = v;
+    var btns = $('opts').querySelectorAll('.opt');
+    btns.forEach(function(b){ b.classList.remove('sel'); });
+    var idx = OPTS.findIndex(function(o){ return o.v === v; });
+    if(btns[idx]) btns[idx].classList.add('sel');
+    locked = true;
+    setTimeout(function(){
+      locked = false;
+      if(cur < Q.length - 1){ cur++; renderQ(); }
+      else finish();
+    }, 170);
+  }
+
+  function finish(){
+    var raw = {EI:0, SN:0, TF:0, JP:0};
+    var cnt = {EI:0, SN:0, TF:0, JP:0};
+    Q.forEach(function(q, i){
+      raw[q.d] += (answers[i] == null ? 0 : answers[i] * q.dir);
+      cnt[q.d] += 2;
+    });
+    var dims = [
+      {k:'EI', a:'E', b:'I', an:'外向', bn:'内向'},
+      {k:'SN', a:'S', b:'N', an:'实感', bn:'直觉'},
+      {k:'TF', a:'T', b:'F', an:'思考', bn:'情感'},
+      {k:'JP', a:'J', b:'P', an:'判断', bn:'知觉'}
+    ].map(function(d){
+      var ratio = 0.5 + raw[d.k] / (cnt[d.k] * 2) * 0.5; // 0~1，>0.5 偏 a
+      var pa = Math.round(ratio * 100);
+      pa = Math.max(1, Math.min(99, pa));
+      return Object.assign({}, d, {pa: pa, pb: 100 - pa, win: pa >= 50 ? d.a : d.b, winName: pa >= 50 ? d.an : d.bn, lose: pa >= 50 ? d.b : d.a, loseName: pa >= 50 ? d.bn : d.an, winP: Math.max(pa, 100 - pa)});
+    });
+    var code = dims.map(function(d){ return d.win; }).join('');
+    var info = TYPES[code] || TYPES.INFP;
+
+    var codeEl = $('rCode');
+    codeEl.innerHTML = '';
+    code.split('').forEach(function(ch, i){
+      var s = document.createElement('span');
+      if(i === 0) s.style.color = 'var(--blue)';
+      if(i === 3) s.style.color = 'var(--violet)';
+      s.textContent = ch;
+      codeEl.appendChild(s);
+    });
+    $('rName').textContent = info.name;
+    $('rLine').textContent = info.line;
+
+    $('rBars').innerHTML = dims.map(function(d){
+      return '<div class="dim"><div class="lab"><b>' + d.win + ' · ' + d.winName + ' ' + d.winP + '%</b><b class="off">' + d.lose + ' · ' + d.loseName + ' ' + (100 - d.winP) + '%</b></div>' +
+        '<div class="track"><i class="' + (d.pa >= 50 ? 'l' : 'r') + '" style="width:' + Math.max(d.pa, 100 - d.pa) + '%"></i></div>' +
+        '<div class="sub">' + d.an + ' ' + d.pa + '% · ' + d.bn + ' ' + d.pb + '%</div></div>';
+    }).join('');
+    $('rDesc').innerHTML = info.desc.map(function(p){ return '<p>' + p + '</p>'; }).join('');
+    $('rStrengths').innerHTML = info.s.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+    $('rRoles').innerHTML = info.r.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+
+    window.__mbtiResult = code + ' ' + info.name + ' | ' + dims.map(function(d){ return d.win + (d.winP) + '%'; }).join(' ');
+    show('result');
+  }
+
+  $('startBtn').addEventListener('click', function(){
+    cur = 0; answers.fill(null); show('quiz'); renderQ();
+  });
+  $('prevBtn').addEventListener('click', function(){
+    if(cur > 0){ cur--; renderQ(); }
+  });
+  $('againBtn').addEventListener('click', function(){
+    cur = 0; answers.fill(null); show('quiz'); renderQ();
+  });
+  $('copyBtn').addEventListener('click', function(){
+    var code = window.__mbtiResult ? window.__mbtiResult.split(' ')[0] : '';
+    var info = TYPES[code];
+    var text = '我的 MBTI 是 ' + code + ' · ' + (info ? info.name : '') + ' —— ' + window.__mbtiResult;
+    var done = function(){
+      var b = $('copyBtn'); var old = b.textContent;
+      b.textContent = '已复制 ✓'; setTimeout(function(){ b.textContent = old; }, 1600);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+    } else fallbackCopy(text, done);
+  });
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); cb();
+  }
+
+  /* 键盘：1-5 选项，← 上一题 */
+  document.addEventListener('keydown', function(e){
+    if(!screens.quiz.classList.contains('on')) return;
+    if(e.key === 'ArrowLeft'){ $('prevBtn').click(); return; }
+    var n = parseInt(e.key, 10);
+    if(n >= 1 && n <= 5 && !locked){ pick(OPTS[n - 1].v); }
+  });
+})();
+</script>
+</body>
+</html>
